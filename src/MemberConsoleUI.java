@@ -27,7 +27,8 @@ public class MemberConsoleUI implements Menu {
                 case "3" -> coach();
                 case "4" -> subscription();
                 case "5" -> personalInfo();
-                default -> running = false;
+                case "0" -> running = false;
+                default -> IO.println("Ugyldigt input \n");
             }
         }
     }

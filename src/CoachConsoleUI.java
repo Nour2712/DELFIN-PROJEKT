@@ -221,8 +221,10 @@ public class CoachConsoleUI implements Menu {
         int memberID = Integer.parseInt(memberIDStr);
         for (Member member : coach.getStudents()) {
             if (member.getId() == memberID) {
-                coach.removeStudent((CompetitiveMember) member);
-                IO.println("Elev tilføjet");
+                if (coach.removeStudent((CompetitiveMember) member)) {
+                    IO.println("Elev fjernet");
+                    break;
+                }
             }
         }
     }

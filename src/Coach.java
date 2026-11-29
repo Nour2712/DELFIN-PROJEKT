@@ -3,11 +3,13 @@ import java.util.ArrayList;
 public class Coach {
     private final String name;
     private final int id;
+    private final String password;
     private ArrayList<CompetitiveMember> students = new ArrayList<>();
 
-    public Coach(String name, int id) {
+    public Coach(String name, int id, String password) {
         this.name = name;
         this.id = id;
+        this.password = password;
     }
 
 
@@ -16,15 +18,19 @@ public class Coach {
     }
 
     public boolean addStudent(CompetitiveMember member) {
-        for (CompetitiveMember mmbr : students ){
-            if (member.equals(mmbr)){
+        for (CompetitiveMember cm : students ){
+            if (member.equals(cm)){
                 return false;
             }
         }
-        return students.add(member);
+        if (students.add(member)) {
+            member.setCoachID(id);
+            return true;
+        }
+
+        return false;
 
     }
-
 
     public boolean removeStudent(CompetitiveMember member){
         return students.remove(member);
@@ -34,8 +40,11 @@ public class Coach {
         return id;
     }
 
-
     public String getName() {
         return name;
+    }
+
+    public String getPassword() {
+        return password;
     }
 }

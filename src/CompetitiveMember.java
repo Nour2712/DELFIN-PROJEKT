@@ -3,19 +3,23 @@ import java.util.ArrayList;
 
 public class CompetitiveMember extends Member {
 
-    private int coachId;
+    private int coachID;
 
-    public CompetitiveMember(String name, int id, LocalDate birthdate, boolean isActive, int coachId) {
-        super(name, id, birthdate, isActive);
-        this.coachId = coachId;
+    public CompetitiveMember(String name, int id, String password, LocalDate birthdate, boolean isActive, int coachID) {
+        super(name, id, password, birthdate, isActive);
+        this.coachID = coachID;
     }
 
-    public Coach getCoachId(ArrayList<Coach> coachList) {
+    public Coach findCoach(ArrayList<Coach> coachList) {
         for (Coach coach : coachList) {
-            if(coach.getId() == coachId) {
+            if(coach.getId() == coachID) {
                 return coach;
             }
         }
         return null;
+    }
+
+    public void setCoachID(int coachID) {
+        this.coachID = coachID;
     }
 }

@@ -4,14 +4,16 @@ import java.time.Period;
 public class Member {
     private final String name;
     private final int id;
+    private final String password;
     private final LocalDate birthdate;
     private AgeGroup ageGroup;
     private boolean isActive;
     private double missingPayments;
 
-    public Member(String name, int id, LocalDate birthdate, boolean isActive) {
+    public Member(String name, int id, String password, LocalDate birthdate, boolean isActive) {
         this.name = name;
         this.id = id;
+        this.password = password;
         this.birthdate = birthdate;
         this.isActive = isActive;
 
@@ -21,6 +23,10 @@ public class Member {
 
     public int getId() {
         return id;
+    }
+
+    public String getPassword() {
+        return password;
     }
 
     private AgeGroup calculateAgeGroup() {
