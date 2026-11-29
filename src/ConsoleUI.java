@@ -10,7 +10,7 @@ public class ConsoleUI {
     }
 
     public void run(){
-        IO.println("Hvem vil du logge ind som");
+        IO.println("Hvem vil du logge ind som?");
         String option = IO.readln(loginMenu());
 
         Menu userConsoleUI = switch (option) {

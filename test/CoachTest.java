@@ -12,7 +12,7 @@ class CoachTest {
         //tester at en elev kommer på listen når den bliver tilføjet:
         //Arrange
         Coach coach = new Coach("Test", 1);
-        CompetitiveMember student = new CompetitiveMember("Elev", 1, LocalDate.parse("2010-01-01"), true, coach);
+        CompetitiveMember student = new CompetitiveMember("Elev", 1, LocalDate.parse("2010-01-01"), true, 1);
 
         //Act
         boolean result = coach.addStudent(student);
@@ -29,7 +29,7 @@ class CoachTest {
         //tester at den samme elev ikke kan tilføjes to gange:
         //Arrange
         Coach coach = new Coach("Test", 2);
-        CompetitiveMember student = new CompetitiveMember("Elev", 2, LocalDate.parse("2010-01-01"), true, coach);
+        CompetitiveMember student = new CompetitiveMember("Elev", 2, LocalDate.parse("2010-01-01"), true, 2);
         coach.addStudent(student);
 
         //Act
@@ -46,7 +46,7 @@ class CoachTest {
         //tester at en elev bliver fjernet fra listen:
         //Arrange
         Coach coach = new Coach("Test", 3);
-        CompetitiveMember student = new CompetitiveMember("Elev", 3, LocalDate.parse("2010-01-01"), true, coach);
+        CompetitiveMember student = new CompetitiveMember("Elev", 3, LocalDate.parse("2010-01-01"), true, 3);
         coach.addStudent(student);
 
         //Act
