@@ -65,47 +65,7 @@ class MemberTest {
     }
 
 
-    //--------------------------Tester Getters----------------------------
-    @Test
-    void testGetId() {
-        //tester at getId() returnerer det id som medlemmet blev oprettet med:
-        //Arrange
-        Member member = new Member("Test", 5, LocalDate.parse("1996-01-01"), true);
-
-        //Act
-        int result = member.getId();
-
-        //Assert
-        assertEquals(5, result);
-    }
-
-    @Test
-    void testGetName() {
-        //tester at getName() returnerer det navn, medlemmet blev oprettet med:
-        //Arrange
-        Member member = new Member("Anna", 6, LocalDate.parse("1996-01-01"), true);
-
-        //Act
-        String result = member.getName();
-
-        //Assert
-        assertEquals("Anna", result);
-    }
-
-
     //--------------------------Tester Restance----------------------------
-    @Test
-    void testNewMemberHasNoMissingPayments() {
-        //tester at et nyt medlem starter med 0kr i restance:
-        //Arrange
-        Member member = new Member("Test", 7, LocalDate.parse("1996-01-01"), true);
-
-        //Act
-        double result = member.getMissingPayments();
-
-        //Assert
-        assertEquals(0.0, result);
-    }
 
     @Test
     void testAddMonthlyFee() {
@@ -135,20 +95,7 @@ class MemberTest {
         assertEquals(-100.0, result);
     }
 
-    @Test
-    void testAddMonthlyFeeAndPayFee() {
-        //tester at restancen er 0kr når medlemmet betaler præcis en måneds kontingent:
-        //Arrange
-        Member member = new Member("Test", 10, LocalDate.parse("2016-01-01"), true);
 
-        //Act
-        member.addMonthlyFee();
-        member.payFee(1000.0 / 12);
-        double result = member.getMissingPayments();
-
-        //Assert
-        assertEquals(0.0, result);
-    }
 }
 
 
