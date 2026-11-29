@@ -10,7 +10,11 @@ public class CompetitiveMember extends Member {
         this.coachId = coachId;
     }
 
-    public Coach getCoachId(ArrayList<Coach> coachList) {
+    public int getCoachId() {
+        return coachId;
+    }
+
+    public Coach getCoach(ArrayList<Coach> coachList) {
         for (Coach coach : coachList) {
             if(coach.getId() == coachId) {
                 return coach;
