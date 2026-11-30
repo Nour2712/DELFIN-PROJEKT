@@ -10,6 +10,8 @@ public class ConsoleUI {
     }
 
     public void run(){
+        IO.println("Hvem vil du logge ind som?");
+        String option = IO.readln(loginMenu());
         boolean running = true;
         while (running) {
 
