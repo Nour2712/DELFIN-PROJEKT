@@ -73,8 +73,11 @@ public class Delfinen {
         return overduePayment.monthlyFee();
     }
 
-    public ArrayList<Member> getMemberList() {
+    // --------------------------------------------------
+    // Getters
+    // --------------------------------------------------
 
+    public ArrayList<Member> getMemberList() {
         return memberList;
     }
 
