@@ -57,16 +57,17 @@ public class CsvLoader {
             String name = part[0].trim();
             int id = Integer.parseInt(part[1].trim());
             LocalDate birthdate = LocalDate.parse(part[2].trim(), dateFormat);
-            boolean isActive = Boolean.parseBoolean(part[3].trim());
-            double missingPayments = Double.parseDouble(part[4].trim());
-            String type = part[5].trim();
-            int coachId = Integer.parseInt(part[6].trim());
+            String password = part[3].trim();
+            boolean isActive = Boolean.parseBoolean(part[4].trim());
+            double missingPayments = Double.parseDouble(part[5].trim());
+            String type = part[6].trim();
+            int coachId = Integer.parseInt(part[7].trim());
 
             Member member;
             if ("COMPETITIVE".equalsIgnoreCase(type)) {
-                member = new CompetitiveMember(name, id, birthdate, isActive, coachId);
+                member = new CompetitiveMember(name, id, password, birthdate, isActive, coachId);
             } else {
-                member = new ExcerciseMember(name, id, birthdate, isActive);
+                member = new ExcerciseMember(name, id, password, birthdate, isActive);
             }
             member.setMissingPayments(missingPayments);
             return member;
@@ -113,8 +114,9 @@ public class CsvLoader {
         try {
             String name = parts[0].trim();
             int id = Integer.parseInt(parts[1].trim());
+            String password = parts[2].trim();
 
-            Coach coach = new Coach(name, id);
+            Coach coach = new Coach(name, id, password);
 
             return coach;
         } catch (Exception e) {

@@ -29,12 +29,12 @@ Path folder = Path.of("csvFiles");
     }
 
     //eksempel data
-    Coach coachEksempel = new Coach("Coach Daniels", 1);
+    Coach coachEksempel = new Coach("Coach Daniels", 1, "password");
     delfinen.getCoachList().add(coachEksempel);
-    ExcerciseMember amalie = new ExcerciseMember("Amalie", 420, LocalDate.of(2000, 3, 16), true);
-    ExcerciseMember zakarias = new ExcerciseMember("Zakarias", 911, LocalDate.of(2010, 4, 5), true);
-    CompetitiveMember nicolaj = new CompetitiveMember("Nicolaj", 69, LocalDate.of(2008, 1, 1), true, 1);
-    CompetitiveMember nour = new CompetitiveMember("Nour", 67, LocalDate.of(1872, 12, 27), true, 1);
+    ExcerciseMember amalie = new ExcerciseMember("Amalie", 420, "password", LocalDate.of(2000, 3, 16), true);
+    ExcerciseMember zakarias = new ExcerciseMember("Zakarias", 911, "password", LocalDate.of(2010, 4, 5), true);
+    CompetitiveMember nicolaj = new CompetitiveMember("Nicolaj", 69, "password", LocalDate.of(2008, 1, 1), true, 1);
+    CompetitiveMember nour = new CompetitiveMember("Nour", 67, "password", LocalDate.of(1872, 12, 27), true, 1);
 
     delfinen.addMember(amalie);
     delfinen.addMember(zakarias);
