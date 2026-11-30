@@ -74,6 +74,10 @@ public class Member {
         return missingPayments;
     }
 
+    public void setMissingPayments(double missingPayments) {
+        this.missingPayments = missingPayments;
+    }
+
     public LocalDate getBirthdate() {
         return birthdate;
     }
