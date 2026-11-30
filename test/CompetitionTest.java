@@ -24,7 +24,7 @@ class CompetitionTest {
         Competition competition = createCompetition(competitors);
 
         //Act
-        SwimResult result = competition.addSwimResult(1, Duration.ofSeconds(70));
+        SwimResult result = competition.addSwimResult(1, new SwimTime(1, 10, 0));
 
         //Assert
         assertNotNull(result);
@@ -40,7 +40,7 @@ class CompetitionTest {
         Competition competition = createCompetition(competitors);
 
         //Act
-        SwimResult result = competition.addSwimResult(2, Duration.ofSeconds(70));
+        SwimResult result = competition.addSwimResult(2, new SwimTime(1, 10, 0));
 
         //Assert
         assertNull(result);
@@ -53,15 +53,15 @@ class CompetitionTest {
         ArrayList<CompetitiveMember> competitors = new ArrayList<>();
         competitors.add(createMember(1));
         Competition competition = createCompetition(competitors);
-        competition.addSwimResult(1, Duration.ofSeconds(70));
+        competition.addSwimResult(1, new SwimTime(1, 10, 0));
 
         //Act
-        SwimResult fasterResult = competition.addSwimResult(1, Duration.ofSeconds(65));
+        SwimResult fasterResult = competition.addSwimResult(1, new SwimTime(1, 5, 0));
 
         //Assert
         assertNotNull(fasterResult);
         assertEquals(1, competition.getPlacementList().size());
-        assertEquals(Duration.ofSeconds(65), competition.getPlacementList().get(0).time());
+        assertEquals(new SwimTime(1, 10, 0), competition.getPlacementList().get(0).time());
     }
 
     @Test
@@ -70,15 +70,15 @@ class CompetitionTest {
         ArrayList<CompetitiveMember> competitors = new ArrayList<>();
         competitors.add(createMember(1));
         Competition competition = createCompetition(competitors);
-        competition.addSwimResult(1, Duration.ofSeconds(65));
+        competition.addSwimResult(1, new SwimTime(1, 5, 0));
 
         //Act
-        SwimResult result = competition.addSwimResult(1, Duration.ofSeconds(70));
+        SwimResult result = competition.addSwimResult(1, new SwimTime(1, 10, 0));
 
         //Assert
         assertNull(result);
         assertEquals(1, competition.getPlacementList().size());
-        assertEquals(Duration.ofSeconds(65), competition.getPlacementList().get(0).time());
+        assertEquals(new SwimTime(1, 5, 0), competition.getPlacementList().get(0).time());
     }
 
     @Test
@@ -90,8 +90,8 @@ class CompetitionTest {
         Competition competition = createCompetition(competitors);
 
         //Act
-        competition.addSwimResult(1, Duration.ofSeconds(70));
-        competition.addSwimResult(2, Duration.ofSeconds(65));
+        competition.addSwimResult(1, new SwimTime(1, 10, 0));
+        competition.addSwimResult(2, new SwimTime(1, 5, 0));
 
         //Assert
         assertEquals(2, competition.getPlacementList().size());

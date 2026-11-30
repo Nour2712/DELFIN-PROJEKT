@@ -20,7 +20,7 @@ public class Competition {
         this.competitorList = competitorList;
     }
 
-    public SwimResult addSwimResult(int memberID, Duration timeSec) {
+    public SwimResult addSwimResult(int memberID, SwimTime timeSec) {
 
         SwimResult newResult = new SwimResult(memberID, discipline, timeSec, localDate);
         SwimResult previousResult = null;
