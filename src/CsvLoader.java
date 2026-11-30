@@ -1,16 +1,125 @@
+import java.io.BufferedReader;
+import java.io.IOException;
+import java.nio.file.Files;
 import java.nio.file.Path;
+import java.time.LocalDate;
 import java.time.format.DateTimeFormatter;
+import java.util.ArrayList;
+import java.util.List;
 
 public class CsvLoader {
-    private static final String delimiter = ";";
+    private static final String delimiter = ",";
     private static final DateTimeFormatter dateFormat = DateTimeFormatter.ISO_LOCAL_DATE;
 
     private final Path folder;
 
-    public CsvLoader(Path folder){
+    public CsvLoader(Path folder) {
         this.folder = folder;
     }
 
 
+    //sørger for(/håber på) at den kan læse det korrekt uden problemer
+    public List<Member> loadMember() throws IOException {
+        Path file = folder.resolve("members.csv");
+        List<Member> memberList = new ArrayList<>();
 
+        if (!Files.exists(file)) {
+            IO.println("Kunne ikke finde 'members.csv'. Starter med en tom liste");
+            return memberList;
+        }
+
+        try (BufferedReader reader = Files.newBufferedReader(file)) {
+            String line;
+            boolean firstLine = true;
+
+            while ((line = reader.readLine()) != null) {
+                if (firstLine) {
+                    firstLine = false;
+                    continue;
+                }
+                if (line.isBlank()) continue;
+
+                Member member = fromCsvMember(line);
+                if (member != null) {
+                    memberList.add(member);
+                }
+            }
+        }
+        return memberList;
+    }
+
+    //strukturen til loaderen, der nu ved hvilke felter den skal "scanne" igennem
+    private Member fromCsvMember(String line) {
+        String[] part = line.split(delimiter, -1);
+        if (part.length < 7) return null;
+
+        try {
+            String name = part[0].trim();
+            int id = Integer.parseInt(part[1].trim());
+            LocalDate birthdate = LocalDate.parse(part[2].trim(), dateFormat);
+            boolean isActive = Boolean.parseBoolean(part[3].trim());
+            double missingPayments = Double.parseDouble(part[4].trim());
+            String type = part[5].trim();
+            int coachId = Integer.parseInt(part[6].trim());
+
+            Member member;
+            if ("COMPETITIVE".equalsIgnoreCase(type)) {
+                member = new CompetitiveMember(name, id, birthdate, isActive, coachId);
+            } else {
+                member = new ExcerciseMember(name, id, birthdate, isActive);
+            }
+            member.setMissingPayments(missingPayments);
+            return member;
+
+        } catch (Exception e) {
+            System.err.println("Kunne ikke oprette member-linje: " + line);
+            return null;
+        }
+    }
+
+    //COACHES (samme princip som ovenstående)
+    public List<Coach> loadCoach() throws IOException {
+        Path file = folder.resolve("coaches.csv");
+        List<Coach> coaches = new ArrayList<>();
+
+        if (!Files.exists(file)) {
+            System.out.println("Kunne ikke finde 'coaches.csv'. Starter med tom liste");
+            return coaches;
+        }
+        try (BufferedReader reader = Files.newBufferedReader(file)) {
+            String line;
+            boolean firstLine = true;
+
+            while ((line = reader.readLine()) != null) {
+                if (firstLine) {
+                    firstLine = false;
+                    continue;
+                }
+                if (line.isBlank()) continue;
+
+                Coach coach = fromCsvCoach(line);
+                if (coach != null) {
+                    coaches.add(coach);
+                }
+            }
+        }
+        return coaches;
+    }
+
+    private Coach fromCsvCoach(String line) {
+        String[] parts = line.split(delimiter, -1);
+        if (parts.length < 3) return null;
+
+        try {
+            String name = parts[0].trim();
+            int id = Integer.parseInt(parts[1].trim());
+
+            Coach coach = new Coach(name, id);
+
+            return coach;
+        } catch (Exception e) {
+            System.err.println("Kunne ikke parse coach-linje: " + line);
+            return null;
+        }
+    }
 }
