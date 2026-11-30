@@ -45,7 +45,7 @@ public class Delfinen {
         competitionHandler.createCompetition(competitionName, discipline, ageGroup, localDate, competitorList);
     }
 
-    public boolean addSwimResultCompetition(String competitionName, int memberID, Duration timeSec) {
+    public boolean addSwimResultCompetition(String competitionName, int memberID, SwimTime timeSec) {
         return competitionHandler.addSwimResult(competitionName, memberID, timeSec);
     }
 

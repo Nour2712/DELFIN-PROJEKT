@@ -166,8 +166,8 @@ public class CoachConsoleUI implements Menu {
         String memberIdStr = IO.readln("Indtast member ID");
         int memberID = Integer.parseInt(memberIdStr);
 
-        String durationStr = IO.readln("Indtast elevens resultat i sekunder");
-        Duration duration = Duration.parse(durationStr);
+        String swimTimeStr = IO.readln("Indtast elevens resultat i sekunder");
+        SwimTime swimTime = SwimTime.parse(swimTimeStr);
 
         String disciplineStr = IO.readln("Hvilken disciplin?");
         Discipline discipline = Discipline.parse(disciplineStr);
@@ -183,7 +183,7 @@ public class CoachConsoleUI implements Menu {
             return;
         }
 
-        SwimResult swimResult = new SwimResult(memberID, discipline, duration, LocalDate.now());
+        SwimResult swimResult = new SwimResult(memberID, discipline, swimTime, LocalDate.now());
         delfinen.addSwimResultTraining(member.getAgeGroup(), discipline, swimResult);
     }
 
@@ -267,10 +267,10 @@ public class CoachConsoleUI implements Menu {
         String memberIDStr = IO.readln("Indtast member ID: ");
         int memberID = Integer.parseInt(memberIDStr);
 
-        String durationStr = IO.readln("Indtast elevens resultat i sekunder: ");
-        Duration duration = Duration.parse(durationStr);
+        String swimTimeStr = IO.readln("Indtast elevens resultat i sekunder");
+        SwimTime swimTime = SwimTime.parse(swimTimeStr);
 
-        if (delfinen.addSwimResultCompetition(competitionName, memberID, duration)) {
+        if (delfinen.addSwimResultCompetition(competitionName, memberID, swimTime)) {
             IO.println("Tiden er registreret");
         } else {
             IO.println("Tiden blev ikke tilføjet (medlemmet deltager ikke, eller nye tid er ikke bedre)");

@@ -1,16 +1,7 @@
-import java.time.Duration;
 import java.time.LocalDate;
 
-public record SwimResult(int memberID, Discipline discipline, Duration time, LocalDate date)
+public record SwimResult(int memberID, Discipline discipline, SwimTime time, LocalDate date)
         implements Comparable<SwimResult> {
-
-    // Formaterer tiden som min:sek.millisek, fx 1:05.320
-    public String resultFormat() {
-        long minutes = time.toMinutes();
-        long seconds = time.toSecondsPart();
-        long millis = time.toMillisPart();
-        return String.format("%d:%02d.%03d", minutes, seconds, millis);
-    }
 
     @Override
     public int compareTo(SwimResult other) {
@@ -19,6 +10,6 @@ public record SwimResult(int memberID, Discipline discipline, Duration time, Loc
 
     @Override
     public String toString() {
-        return memberID + ", " + discipline + ": " + resultFormat() + " (" + date + ")";
+        return memberID + ", " + discipline + ": " + time + " (" + date + ")";
     }
 }

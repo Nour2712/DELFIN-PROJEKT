@@ -17,7 +17,7 @@ public class CompetitionHandler {
         competitionList.add(competition);
     }
 
-    public boolean addSwimResult(String competitionName, int memberID, Duration timeSec) {
+    public boolean addSwimResult(String competitionName, int memberID, SwimTime timeSec) {
         Competition competition = null;
 
         for (Competition comp : competitionList) {
