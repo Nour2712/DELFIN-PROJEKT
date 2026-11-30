@@ -11,7 +11,7 @@ class MemberTest {
     void testJuniorFee() {
         //tester at et aktivt medlem under 18 år får det rigtige kontingent på 1000kr:
         //Arrange
-        Member member = new Member("Test", 1, LocalDate.parse("2016-01-01"), true);
+        Member member = new Member("Test", 1,"Password1", LocalDate.parse("2016-01-01"), true);
 
         //Act
         int result = member.calculateMemberFee();
@@ -26,7 +26,7 @@ class MemberTest {
     void testSeniorFee() {
         //tester at et aktivt medlem mellem 18 og 60 år skal betale 1600kr:
         //Arrange
-        Member member = new Member("Test", 2, LocalDate.parse("1996-01-01"), true);
+        Member member = new Member("Test", 2,"Password2", LocalDate.parse("1996-01-01"), true);
 
         //Act
         int result = member.calculateMemberFee();
@@ -41,7 +41,7 @@ class MemberTest {
     void testSeniorPlusFee() {
         //tester at aktivt medlem over 60 år skal betale 1200k:
         //Arrange
-        Member member = new Member("Test", 3, LocalDate.parse("1960-01-01"), true);
+        Member member = new Member("Test", 3,"Password3", LocalDate.parse("1960-01-01"), true);
 
         //Act
         int result = member.calculateMemberFee();
@@ -55,7 +55,7 @@ class MemberTest {
     void testPassiveFee() {
         //tester at et passivt medlem skal betale 500kr uanset alder:
         //Arrange
-        Member member = new Member("Test", 4, LocalDate.parse("1996-01-01"), false);
+        Member member = new Member("Test", 4,"Password4",  LocalDate.parse("1996-01-01"), false);
 
         //Act
         int result = member.calculateMemberFee();
@@ -71,7 +71,7 @@ class MemberTest {
     void testAddMonthlyFee() {
         //tester at restancen stiger med 1/12 af årskontingentet efter en måned:
         //Arrange
-        Member member = new Member("Test", 8, LocalDate.parse("2016-01-01"), true);
+        Member member = new Member("Test", 8,"Password5", LocalDate.parse("2016-01-01"), true);
 
         //Act
         member.addMonthlyFee();
@@ -85,7 +85,7 @@ class MemberTest {
     void testPayFee() {
         //tester at restancen falder med det beløb medlemmet betaler:
         //Arrange
-        Member member = new Member("Test", 9, LocalDate.parse("1996-01-01"), true);
+        Member member = new Member("Test", 9,"Password6",  LocalDate.parse("1996-01-01"), true);
 
         //Act
         member.payFee(100);

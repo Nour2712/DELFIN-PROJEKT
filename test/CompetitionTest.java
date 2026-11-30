@@ -9,7 +9,7 @@ import static org.junit.jupiter.api.Assertions.*;
 class CompetitionTest {
 
     private CompetitiveMember createMember(int id) {
-        return new CompetitiveMember("Elev", id, LocalDate.parse("2010-01-01"), true, 1);
+        return new CompetitiveMember("Elev", id,"Password1", LocalDate.parse("2010-01-01"), true, 1);
     }
 
     private Competition createCompetition(ArrayList<CompetitiveMember>competitors) {
