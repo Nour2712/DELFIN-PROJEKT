@@ -1,8 +1,7 @@
-import java.awt.Menu;
 import java.time.LocalDate;
 import java.util.ArrayList;
 
-public class ChairmanConsoleUI extends Menu{
+public class ChairmanConsoleUI implements Menu {
     Delfinen delfinen;
     ArrayList<Member> memberList = new ArrayList<>();
 
@@ -37,7 +36,8 @@ public class ChairmanConsoleUI extends Menu{
         String name = IO.readln("Indtast medlemmets navn: ");
         int newMemberId = Integer.parseInt(IO.readln("Indtast medlemmets id: "));
         LocalDate birthdate = LocalDate.parse(IO.readln("Indtast medlemmets fødselsdato: "));
-        Member newMember = new Member(name, newMemberId, birthdate, true);
+        String password = IO.readln("Indtast medlemmets kodeord: ");
+        Member newMember = new Member(name, newMemberId, password, birthdate, true);
         memberList.add(newMember);
         return newMember;
     }

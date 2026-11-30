@@ -17,23 +17,28 @@ public class CsvSaver {
 
     //Member csv-saver
     public String toCsvMember(Member member) {
+        String type = (member instanceof CompetitiveMember) ? "COMPETITIVE" : "EXERCISE";
+        int coachId = (member instanceof CompetitiveMember competitiveMember) ? competitiveMember.getCoachId() : 0;
+
         return member.getName() + delimiter +
                 member.getId() + delimiter +
                 member.getBirthdate().format(dateFormat) + delimiter +
                 member.getIsActive() + delimiter +
-                member.getMissingPayments();
+                member.getMissingPayments() + delimiter +
+                type + delimiter +
+                coachId;
     }
 
-    public void saveMember(List<Member> csvMemberData) throws IOException {
+    public void saveMember(List<Member> csvMemberList) throws IOException {
         Path file = folder.resolve("members.csv");
         Files.createDirectories(folder);
 
         try (BufferedWriter writer = Files.newBufferedWriter(file)) {
             //header så vi kan se hvilken data der er hvad:
-            writer.write("name, id, birthdate, isActive, missingPayments");
+            writer.write("name, id, birthdate, isActive, missingPayments, type, coachId");
             writer.newLine();
 
-            for (Member member : csvMemberData) {
+            for (Member member : csvMemberList) {
                 writer.write(toCsvMember(member));
                 writer.newLine();
             }
@@ -63,7 +68,7 @@ public class CsvSaver {
     }
 
 
-    public void saveCoach(List<Coach> coaches) throws IOException {
+    public void saveCoach(List<Coach> coachList) throws IOException {
         Path file = folder.resolve("coaches.csv");   // csvFiles/coaches.csv
         Files.createDirectories(folder);
 
@@ -71,7 +76,7 @@ public class CsvSaver {
             writer.write("name, id, students");
             writer.newLine();
 
-            for (Coach coach : coaches) {
+            for (Coach coach : coachList) {
                 writer.write(toCsvCoach(coach));
                 writer.newLine();
             }

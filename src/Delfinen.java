@@ -20,6 +20,10 @@ public class Delfinen {
         return memberList.remove(member);
     }
 
+    public boolean addCoach(Coach coach) {
+        return coachList.add(coach);
+    }
+
     // --------------------------------------------------
     // Leaderboards
     // --------------------------------------------------
@@ -69,8 +73,11 @@ public class Delfinen {
         return overduePayment.monthlyFee();
     }
 
-    public ArrayList<Member> getMemberList() {
+    // --------------------------------------------------
+    // Getters
+    // --------------------------------------------------
 
+    public ArrayList<Member> getMemberList() {
         return memberList;
     }
 

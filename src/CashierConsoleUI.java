@@ -1,14 +1,11 @@
 import java.util.ArrayList;
 
 public class CashierConsoleUI implements Menu{
-    Menu run;
+
     Delfinen delfinen;
-    int cashierId;
 
-
-    public CashierConsoleUI(Delfinen delfinen, int cashierId) {
+    public CashierConsoleUI(Delfinen delfinen) {
         this.delfinen = delfinen;
-        this.cashierId = cashierId;
     }
 
     @Override
@@ -33,8 +30,12 @@ public class CashierConsoleUI implements Menu{
 
                 case "4" -> IO.println(monthlyPayment());
 
-                default -> {
+                case "0" -> {
                     return;
+                }
+
+                default -> {
+                    IO.println("Forkert input \n");
                 }
             }
         }
