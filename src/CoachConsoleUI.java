@@ -154,27 +154,51 @@ public class CoachConsoleUI implements Menu {
     }
 
     private void findLeaderboard() {
-        String disciplineStr = IO.readln("Hvilken disciplin?\n1. Butterfly\n2. Crawl\n3. Backcrawl\n4. Breaststroke");
-        Discipline selectedDiscipline = null;
-        switch (disciplineStr) {
-            case "1" -> selectedDiscipline = Discipline.BUTTERFLY;
-            case "2" -> selectedDiscipline = Discipline.CRAWL;
-            case "3" -> selectedDiscipline = Discipline.BACK_CRAWL;
-            case "4" -> selectedDiscipline = Discipline.BREASTSTROKE;
+        Discipline discipline = null;
+        while (discipline == null) {
+            String disciplineStr = IO.readln("Hvilken disciplin?\n" +
+                    "1. Butterfly\n" +
+                    "2. Crawl\n" +
+                    "3. Backcrawl\n" +
+                    "4. Breaststroke\n");
+            switch (disciplineStr) {
+                case "1" -> discipline = Discipline.BUTTERFLY;
+                case "2" -> discipline = Discipline.CRAWL;
+                case "3" -> discipline = Discipline.BACK_CRAWL;
+                case "4" -> discipline = Discipline.BREASTSTROKE;
+                default -> discipline = null;
+            }
         }
-        Discipline discipline = Discipline.parse(disciplineStr);
 
-        String ageGroupStr = IO.readln("Hvilken aldersgruppe?");
-        AgeGroup ageGroup = AgeGroup.parse(ageGroupStr);
 
-        IO.println(delfinen.findLeaderboard(selectedDiscipline, ageGroup));
+        AgeGroup ageGroup = null;
+        while (ageGroup == null) {
+            String ageGroupStr = IO.readln("Hvilken aldersgruppe?\n" +
+                    "1. Junior\n" +
+                    "2. Senior\n");
+            switch (ageGroupStr) {
+                case "1" -> ageGroup = AgeGroup.JUNIOR;
+                case "2" -> ageGroup = AgeGroup.SENIOR;
+                default -> ageGroup = null;
+            }
+        }
+        Leaderboard leaderboard = delfinen.findLeaderboard(discipline, ageGroup);
+        if (leaderboard == null || leaderboard.getLeaderboard().isEmpty()) {
+            IO.println("Ingen resultater");
+        } else {
+            IO.println(leaderboard.getAgeGroup() + " " + leaderboard.getDiscipline() + ":");
+            int place = 1;
+            for (SwimResult result : leaderboard.getLeaderboard()) {
+                IO.println(place++ + ". " + result);
+            }
+        }
     }
 
     private void addSwimResultTraining() {
         String memberIdStr = IO.readln("Indtast member ID");
         int memberID = Integer.parseInt(memberIdStr);
 
-        String swimTimeStr = IO.readln("Indtast elevens resultat i sekunder");
+        String swimTimeStr = IO.readln("Indtast elevens resultat i 'mm:ss.ms' format");
         SwimTime swimTime = SwimTime.parse(swimTimeStr);
 
         String disciplineStr = IO.readln("Hvilken disciplin?");
@@ -191,7 +215,7 @@ public class CoachConsoleUI implements Menu {
             return;
         }
 
-        SwimResult swimResult = new SwimResult(memberID, discipline, swimTime, LocalDate.now());
+        SwimResult swimResult = new SwimResult(memberID, swimTime, LocalDate.now());
         delfinen.addSwimResultTraining(member.getAgeGroup(), discipline, swimResult);
     }
 

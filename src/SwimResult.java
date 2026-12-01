@@ -1,6 +1,6 @@
 import java.time.LocalDate;
 
-public record SwimResult(int memberID, Discipline discipline, SwimTime time, LocalDate date)
+public record SwimResult(int memberID, SwimTime time, LocalDate date)
         implements Comparable<SwimResult> {
 
     @Override
@@ -10,6 +10,6 @@ public record SwimResult(int memberID, Discipline discipline, SwimTime time, Loc
 
     @Override
     public String toString() {
-        return memberID + ", " + discipline + ": " + time + " (" + date + ")";
+        return memberID + ": " + time + " (" + date + ")";
     }
 }

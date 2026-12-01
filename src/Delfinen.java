@@ -28,6 +28,11 @@ public class Delfinen {
     // Leaderboards
     // --------------------------------------------------
 
+
+    public ArrayList<Leaderboard> getLeaderboardList() {
+        return leaderboardHandler.getLeaderboardList();
+    }
+
     public void addSwimResultTraining(AgeGroup ageGroup, Discipline discipline, SwimResult swimResult) {
         leaderboardHandler.addSwimResult(ageGroup, discipline, swimResult);
     }

@@ -52,7 +52,7 @@ public class CsvLoader {
     //strukturen til loaderen, der nu ved hvilke felter den skal "scanne" igennem
     private Member fromCsvMember(String line) {
         String[] part = line.split(delimiter, -1);
-        if (part.length < 7) return null;
+        if (part.length < 8) return null;
 
         try {
             String name = part[0].trim();
@@ -121,10 +121,10 @@ public class CsvLoader {
             String[] studentIDs = students.split(";");
             //TODO Andreas vrøvl skal rewrites hårdt (BEHOLD)
             ArrayList<CompetitiveMember> studentsOfCoach = new ArrayList<>();
-            for (int i = 0; i <= studentIDs.length; i++){
-                for(Member member : loadMember()){
-                    if(member.getId() == Integer.parseInt(studentIDs[i])){
-                        studentsOfCoach.add((CompetitiveMember)member);
+            for (int i = 0; i <= studentIDs.length; i++) {
+                for (Member member : loadMember()) {
+                    if (member.getId() == Integer.parseInt(studentIDs[i])) {
+                        studentsOfCoach.add((CompetitiveMember) member);
                     }
                 }
             }
@@ -132,10 +132,67 @@ public class CsvLoader {
             Coach coach = new Coach(name, id, password, studentsOfCoach);
 
             return coach;
-        }
-        catch (Exception e) {
+        } catch (Exception e) {
             System.err.println("Kunne ikke parse coach-linje: " + line);
             return null;
         }
+    }
+
+    private Leaderboard fromCsvLeaderboard(String line) {
+        String[] parts = line.split(delimiter, -1);
+        if (parts.length < 3) return null;
+
+        try {
+            String leaderboardStr = parts[0].trim();
+            String agegroupStr = parts[1].trim();
+            String disciplineStr = parts[2].trim();
+
+            AgeGroup ageGroup = AgeGroup.parse(agegroupStr);
+            Discipline discipline = Discipline.parse(disciplineStr);
+            ArrayList<SwimResult> leaderboardList = new ArrayList<>();
+
+            String[] leaderboardParts = leaderboardStr.split(";");
+            for (int i = 0; i < leaderboardParts.length; i++) {
+                String[] swimresultParts = leaderboardParts[i].split(":");
+                int id = Integer.parseInt(swimresultParts[0]);
+                SwimTime swimTime = SwimTime.parse(swimresultParts[1]);
+                LocalDate date = LocalDate.parse(swimresultParts[2]);
+                SwimResult swimResult = new SwimResult(id, swimTime, date);
+                leaderboardList.add(swimResult);
+            }
+            Leaderboard leaderboard = new Leaderboard(leaderboardList, ageGroup, discipline);
+            return leaderboard;
+        } catch (Exception e) {
+            System.err.println("Kunne ikke parse leaderboard-linje: " + line);
+            return null;
+        }
+    }
+
+    public List<Leaderboard> loadLeaderboard() throws IOException {
+        Path file = folder.resolve("leaderboards.csv");
+        List<Leaderboard> leaderboards = new ArrayList<>();
+
+        if (!Files.exists(file)) {
+            System.out.println("Kunne ikke finde 'leaderboards.csv'. Starter med tom liste");
+            return leaderboards;
+        }
+        try (BufferedReader reader = Files.newBufferedReader(file)) {
+            String line;
+            boolean firstLine = true;
+
+            while ((line = reader.readLine()) != null) {
+                if (firstLine) {
+                    firstLine = false;
+                    continue;
+                }
+                if (line.isBlank()) continue;
+
+                Leaderboard leaderboard = fromCsvLeaderboard(line);
+                if (leaderboard != null) {
+                    leaderboards.add(leaderboard);
+                }
+            }
+        }
+        return leaderboards;
     }
 }
