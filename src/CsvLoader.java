@@ -1,5 +1,6 @@
 import java.io.BufferedReader;
 import java.io.IOException;
+import java.lang.reflect.Array;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.time.LocalDate;
@@ -109,17 +110,30 @@ public class CsvLoader {
 
     private Coach fromCsvCoach(String line) {
         String[] parts = line.split(delimiter, -1);
-        if (parts.length < 3) return null;
+        if (parts.length < 4) return null;
 
         try {
             String name = parts[0].trim();
             int id = Integer.parseInt(parts[1].trim());
             String password = parts[2].trim();
+            String students = parts[3].trim();
 
-            Coach coach = new Coach(name, id, password);
+            String[] studentIDs = students.split(";");
+            //TODO Andreas vrøvl skal rewrites hårdt (BEHOLD)
+            ArrayList<CompetitiveMember> studentsOfCoach = new ArrayList<>();
+            for (int i = 0; i <= studentIDs.length; i++){
+                for(Member member : loadMember()){
+                    if(member.getId() == Integer.parseInt(studentIDs[i])){
+                        studentsOfCoach.add((CompetitiveMember)member);
+                    }
+                }
+            }
+
+            Coach coach = new Coach(name, id, password, studentsOfCoach);
 
             return coach;
-        } catch (Exception e) {
+        }
+        catch (Exception e) {
             System.err.println("Kunne ikke parse coach-linje: " + line);
             return null;
         }

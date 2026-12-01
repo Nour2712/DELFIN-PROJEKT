@@ -19,10 +19,18 @@ public class CoachConsoleUI implements Menu {
         }
     }
 
+    private String showMenu() {
+        return "1: Se leaderboards \n" +
+                "2: Se elever \n" +
+                "3: Konkurencer \n" +
+                "0: Afslut \n";
+    }
+
     @Override
     public void run() {
         boolean running = true;
         IO.println("Velkommen Træner");
+
 
         while (running) {
             IO.println("");
@@ -135,13 +143,6 @@ public class CoachConsoleUI implements Menu {
         }
     }
 
-    private String showMenu() {
-        return "1: Se leaderboards \n" +
-                "2: Se elever \n" +
-                "3: Konkurencer \n" +
-                "0: Afslut \n";
-    }
-
     // --------------------------------------------------
     // Leaderboard
     // --------------------------------------------------
@@ -153,13 +154,20 @@ public class CoachConsoleUI implements Menu {
     }
 
     private void findLeaderboard() {
-        String disciplineStr = IO.readln("Hvilken disciplin?");
+        String disciplineStr = IO.readln("Hvilken disciplin?\n1. Butterfly\n2. Crawl\n3. Backcrawl\n4. Breaststroke");
+        Discipline selectedDiscipline = null;
+        switch (disciplineStr) {
+            case "1" -> selectedDiscipline = Discipline.BUTTERFLY;
+            case "2" -> selectedDiscipline = Discipline.CRAWL;
+            case "3" -> selectedDiscipline = Discipline.BACK_CRAWL;
+            case "4" -> selectedDiscipline = Discipline.BREASTSTROKE;
+        }
         Discipline discipline = Discipline.parse(disciplineStr);
 
         String ageGroupStr = IO.readln("Hvilken aldersgruppe?");
         AgeGroup ageGroup = AgeGroup.parse(ageGroupStr);
 
-        IO.println(delfinen.findLeaderboard(discipline, ageGroup));
+        IO.println(delfinen.findLeaderboard(selectedDiscipline, ageGroup));
     }
 
     private void addSwimResultTraining() {
