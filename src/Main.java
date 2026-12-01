@@ -36,10 +36,10 @@ Path folder = Path.of("csvFiles");
     CompetitiveMember nicolaj = new CompetitiveMember("Nicolaj", 69, "password", LocalDate.of(2008, 1, 1), true, 1);
     CompetitiveMember nour = new CompetitiveMember("Nour", 67, "password", LocalDate.of(1872, 12, 27), true, 1);
 
-    delfinen.addMember(amalie);
-    delfinen.addMember(zakarias);
-    delfinen.addMember(nicolaj);
-    delfinen.addMember(nour);
+//    delfinen.addMember(amalie);
+//    delfinen.addMember(zakarias);
+//    delfinen.addMember(nicolaj);
+//    delfinen.addMember(nour);
 
     coachEksempel.addStudent(nicolaj);
     coachEksempel.addStudent(nour);

@@ -11,7 +11,12 @@ public class Coach {
         this.id = id;
         this.password = password;
     }
-
+    public Coach(String name, int id, String password, ArrayList<CompetitiveMember> students) {
+        this.name = name;
+        this.id = id;
+        this.password = password;
+        this.students = students;
+    }
 
     public ArrayList<CompetitiveMember> getStudents() {
         return students;

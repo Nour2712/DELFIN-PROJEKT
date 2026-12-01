@@ -23,6 +23,7 @@ public class CsvSaver {
         return member.getName() + delimiter +
                 member.getId() + delimiter +
                 member.getBirthdate().format(dateFormat) + delimiter +
+                member.getPassword() + delimiter +
                 member.getIsActive() + delimiter +
                 member.getMissingPayments() + delimiter +
                 type + delimiter +
@@ -35,7 +36,7 @@ public class CsvSaver {
 
         try (BufferedWriter writer = Files.newBufferedWriter(file)) {
             //header så vi kan se hvilken data der er hvad:
-            writer.write("name, id, birthdate, isActive, missingPayments, type, coachId");
+            writer.write("name, id, birthdate, password, isActive, missingPayments, type, coachId");
             writer.newLine();
 
             for (Member member : csvMemberList) {
@@ -64,6 +65,7 @@ public class CsvSaver {
         }
         return coach.getName() + delimiter +
                 coach.getId() + delimiter +
+                coach.getPassword() + delimiter +
                 competitiveStudentId;
     }
 
@@ -73,7 +75,7 @@ public class CsvSaver {
         Files.createDirectories(folder);
 
         try (BufferedWriter writer = Files.newBufferedWriter(file)) {
-            writer.write("name, id, students");
+            writer.write("name, id, password, students");
             writer.newLine();
 
             for (Coach coach : coachList) {
