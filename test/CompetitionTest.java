@@ -61,7 +61,7 @@ class CompetitionTest {
         //Assert
         assertNotNull(fasterResult);
         assertEquals(1, competition.getPlacementList().size());
-        assertEquals(new SwimTime(1, 10, 0), competition.getPlacementList().get(0).time());
+        assertEquals(new SwimTime(1, 5, 0), competition.getPlacementList().get(0).time());
     }
 
     @Test
