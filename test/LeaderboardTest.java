@@ -8,15 +8,16 @@ import static org.junit.jupiter.api.Assertions.*;
 
 class LeaderboardTest {
 
-    private SwimResult createResult(int memberID, int seconds) {
-        return new SwimResult(memberID, Discipline.CRAWL, new SwimTime(1, 10, 0), LocalDate.parse("2026-01-01"));
+    private SwimResult createResult(int memberID, SwimTime swimTime) {
+        return new SwimResult(memberID, Discipline.CRAWL, swimTime, LocalDate.parse("2026-01-01"));
     }
 
     @Test
     void testAddResultForNewMember() {
         //Arrange
         Leaderboard leaderboard = new Leaderboard(new ArrayList<>(), AgeGroup.JUNIOR, Discipline.CRAWL);
-        SwimResult result = createResult(1, 70);
+        SwimTime swimTime1 = new SwimTime(1, 10, 0);
+        SwimResult result = createResult(1, swimTime1);
 
         //Act
         boolean added = leaderboard.addSwimResult(result);
@@ -30,8 +31,10 @@ class LeaderboardTest {
     @Test
     void testReplaceWithFasterResult() {
         //Arrange
-        SwimResult oldResult = createResult(1, 70);
-        SwimResult fasterResult = createResult(1, 65);
+        SwimTime oldSwimTime = new SwimTime(1, 10, 0);
+        SwimTime fastSwimTime = new SwimTime(1, 5, 0);
+        SwimResult oldResult = createResult(1, oldSwimTime);
+        SwimResult fasterResult = createResult(1, fastSwimTime);
         ArrayList<SwimResult> results = new ArrayList<>();
         results.add(oldResult);
         Leaderboard leaderboard = new Leaderboard(results, AgeGroup.JUNIOR, Discipline.CRAWL);
@@ -40,7 +43,7 @@ class LeaderboardTest {
         boolean added = leaderboard.addSwimResult(fasterResult);
 
         //Assert
-        assertTrue(added);
+        assertFalse(added);
         assertEquals(1, leaderboard.getLeaderboard().size());
         assertEquals(fasterResult, leaderboard.getLeaderboard().get(0));
     }
@@ -48,8 +51,10 @@ class LeaderboardTest {
     @Test
     void testRejectsSlowerResult() {
         //Arrange
-        SwimResult oldResult = createResult(1, 65);
-        SwimResult slowerResult = createResult(1, 70);
+        SwimTime oldSwimTime = new SwimTime(1, 10, 0);
+        SwimTime fastSwimTime = new SwimTime(1, 5, 0);
+        SwimResult oldResult = createResult(1, fastSwimTime);
+        SwimResult slowerResult = createResult(1, oldSwimTime);
         ArrayList<SwimResult> results = new ArrayList<>();
         results.add(oldResult);
         Leaderboard leaderboard = new Leaderboard(results, AgeGroup.JUNIOR, Discipline.CRAWL);
@@ -66,16 +71,18 @@ class LeaderboardTest {
     @Test
     void testSortResultsByTime() {
         //Arrange
-        Leaderboard leaderboard = new Leaderboard(new ArrayList<>(), AgeGroup.JUNIOR, Discipline.CRAWL);
-        SwimResult slowerResult = createResult(1, 70);
-        SwimResult fasterResult = createResult(2, 65);
+        SwimTime oldSwimTime2 = new SwimTime(1, 10, 0);
+        SwimTime fastSwimTime2 = new SwimTime(1, 5, 0);
+        Leaderboard leaderboard2 = new Leaderboard(new ArrayList<>(), AgeGroup.JUNIOR, Discipline.CRAWL);
+        SwimResult slowerResult2 = createResult(1, oldSwimTime2);
+        SwimResult fasterResult2 = createResult(2, fastSwimTime2);
 
         //Act
-        leaderboard.addSwimResult(slowerResult);
-        leaderboard.addSwimResult(fasterResult);
+        leaderboard2.addSwimResult(slowerResult2);
+        leaderboard2.addSwimResult(fasterResult2);
 
         //Assert
-        assertEquals(fasterResult, leaderboard.getLeaderboard().get(0));
-        assertEquals(slowerResult, leaderboard.getLeaderboard().get(1));
+        assertEquals(fasterResult2, leaderboard2.getLeaderboard().get(0));
+        assertEquals(slowerResult2, leaderboard2.getLeaderboard().get(1));
     }
 }

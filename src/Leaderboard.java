@@ -23,8 +23,10 @@ public class Leaderboard {
         for (SwimResult result : leaderboard) {
             if (result.memberID() == newResult.memberID()) {
                 previousResult = result;
+                break;
             }
         }
+
         if (previousResult == null) {
             leaderboard.add(newResult);
             sortLeaderboard();
