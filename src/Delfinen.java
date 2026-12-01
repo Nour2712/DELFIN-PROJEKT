@@ -1,11 +1,10 @@
-import java.time.Duration;
 import java.time.LocalDate;
 import java.util.ArrayList;
 
 public class Delfinen {
     private ArrayList<Member> memberList = new ArrayList<Member>();
     private ArrayList<Coach> coachList = new ArrayList<Coach>();
-    private OverduePayment overduePayment = new OverduePayment(memberList);
+    private Payment payment = new Payment(memberList);
     private LeaderboardHandler leaderboardHandler = new LeaderboardHandler();
     private CompetitionHandler competitionHandler = new CompetitionHandler(leaderboardHandler);
 
@@ -62,15 +61,23 @@ public class Delfinen {
     // --------------------------------------------------
 
     public boolean payFee(int memberId, double amount) {
-        return overduePayment.payFee(memberId, amount);
+        return payment.payFee(memberId, amount);
     }
 
     public ArrayList<Member> findMissingPaymentMembers() {
-        return overduePayment.findMissingPaymentMembers();
+        return payment.findMissingPaymentMembers();
     }
 
-    public boolean monthlyPayment() {
-        return overduePayment.monthlyFee();
+    public boolean sendMonthlyPayment() {
+        return payment.sendMonthlyFee();
+    }
+
+    public int calculateYearlyContingent() {
+        return payment.calculateYearlyContingent();
+    }
+
+    public int calculateMemberFee(Member member) {
+        return payment.calculateMemberFee(member);
     }
 
     // --------------------------------------------------

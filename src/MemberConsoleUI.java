@@ -88,7 +88,7 @@ public class MemberConsoleUI implements Menu {
     }
     // Viser medlemmets årlige kontingent og hvor meget de mangler at betale
     private void subscription() {
-        IO.println("Årligt kontingent: " + member.calculateMemberFee() + " kr.");
+        IO.println("Årligt kontingent: " + delfinen.calculateMemberFee(member) + " kr.");
         IO.println("Restance: " + member.getMissingPayments() + " kr.");
     }
 

@@ -8,6 +8,8 @@ public class Member {
     private final LocalDate birthdate;
     private AgeGroup ageGroup;
     private boolean isActive;
+
+    // missingPayments > 0, means member has not paid that amount
     private double missingPayments;
 
     public Member(String name, int id, String password, LocalDate birthdate, boolean isActive) {
@@ -21,49 +23,28 @@ public class Member {
         this.missingPayments = 0;
     }
 
+    private AgeGroup calculateAgeGroup() {
+        LocalDate today = LocalDate.now();
+        int age = Period.between(birthdate, today).getYears();
+        if (age < 18) return AgeGroup.JUNIOR;
+        if (age < 60) return AgeGroup.SENIOR;
+        return AgeGroup.SENIOR_PLUS;
+    }
+
+    public void payFee(double amount) {
+        missingPayments -= amount;
+    }
+
+    public void recieveFee(double amount) {
+        missingPayments += amount;
+    }
+
     public int getId() {
         return id;
     }
 
     public String getPassword() {
         return password;
-    }
-
-    private AgeGroup calculateAgeGroup() {
-        LocalDate today = LocalDate.now();
-        int age = Period.between(birthdate, today).getYears();
-
-        if (age < 18) return AgeGroup.JUNIOR;
-        if (age < 60) return AgeGroup.SENIOR;
-        return AgeGroup.SENIOR_PLUS;
-    }
-
-    public int calculateMemberFee(){
-        int memberFee = 0;
-
-        if (!isActive) {
-            return memberFee = 500;
-        }
-        else if (calculateAgeGroup().equals(AgeGroup.JUNIOR)) {
-            return memberFee = 1000;
-        }
-        else if (calculateAgeGroup().equals(AgeGroup.SENIOR)) {
-            return memberFee = 1600;
-        }
-        else if (calculateAgeGroup().equals(AgeGroup.SENIOR_PLUS)) {
-            return memberFee = 1200;
-        }
-    return memberFee;
-    }
-
-    public void addMonthlyFee() {
-        double yearlyFee = calculateMemberFee();
-        double monthlyFee = yearlyFee / 12;
-        missingPayments += monthlyFee;
-    }
-
-    public void payFee(double amount) {
-        missingPayments -= amount;
     }
 
     public String getName() {
