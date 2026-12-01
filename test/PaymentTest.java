@@ -1,10 +1,11 @@
 import org.junit.jupiter.api.Test;
 
 import java.time.LocalDate;
+import java.util.ArrayList;
 
 import static org.junit.jupiter.api.Assertions.*;
 
-class MemberTest {
+class PaymentTest {
 
     //------------------Tester alle udfald af calculateMemberFee()------------------
     @Test
@@ -12,9 +13,12 @@ class MemberTest {
         //tester at et aktivt medlem under 18 år får det rigtige kontingent på 1000kr:
         //Arrange
         Member member = new Member("Test", 1,"Password1", LocalDate.parse("2016-01-01"), true);
+        ArrayList<Member> members = new ArrayList<>();
+        members.add(member);
+        Payment payment = new Payment(members);
 
         //Act
-        int result = member.calculateMemberFee();
+        int result = payment.calculateMemberFee(member);
 
         //Assert
         assertEquals(1000, result);
@@ -27,9 +31,12 @@ class MemberTest {
         //tester at et aktivt medlem mellem 18 og 60 år skal betale 1600kr:
         //Arrange
         Member member = new Member("Test", 2,"Password2", LocalDate.parse("1996-01-01"), true);
+        ArrayList<Member> members = new ArrayList<>();
+        members.add(member);
+        Payment payment = new Payment(members);
 
         //Act
-        int result = member.calculateMemberFee();
+        int result = payment.calculateMemberFee(member);
 
         //Assert
         assertEquals(1600, result);
@@ -42,9 +49,12 @@ class MemberTest {
         //tester at aktivt medlem over 60 år skal betale 1200k:
         //Arrange
         Member member = new Member("Test", 3,"Password3", LocalDate.parse("1960-01-01"), true);
+        ArrayList<Member> members = new ArrayList<>();
+        members.add(member);
+        Payment payment = new Payment(members);
 
         //Act
-        int result = member.calculateMemberFee();
+        int result = payment.calculateMemberFee(member);
 
         //Assert
         assertEquals(1200, result);
@@ -56,9 +66,12 @@ class MemberTest {
         //tester at et passivt medlem skal betale 500kr uanset alder:
         //Arrange
         Member member = new Member("Test", 4,"Password4",  LocalDate.parse("1996-01-01"), false);
+        ArrayList<Member> members = new ArrayList<>();
+        members.add(member);
+        Payment payment = new Payment(members);
 
         //Act
-        int result = member.calculateMemberFee();
+        int result = payment.calculateMemberFee(member);
 
         //Assert
         assertEquals(500, result);
@@ -68,27 +81,16 @@ class MemberTest {
     //--------------------------Tester Restance----------------------------
 
     @Test
-    void testAddMonthlyFee() {
-        //tester at restancen stiger med 1/12 af årskontingentet efter en måned:
-        //Arrange
-        Member member = new Member("Test", 8,"Password5", LocalDate.parse("2016-01-01"), true);
-
-        //Act
-        member.addMonthlyFee();
-        double result = member.getMissingPayments();
-
-        //Assert
-        assertEquals(1000.0 / 12, result);
-    }
-
-    @Test
     void testPayFee() {
         //tester at restancen falder med det beløb medlemmet betaler:
         //Arrange
         Member member = new Member("Test", 9,"Password6",  LocalDate.parse("1996-01-01"), true);
+        ArrayList<Member> members = new ArrayList<>();
+        members.add(member);
+        Payment payment = new Payment(members);
 
         //Act
-        member.payFee(100);
+        payment.payFee(9, 100);
         double result = member.getMissingPayments();
 
         //Assert

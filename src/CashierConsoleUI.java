@@ -28,7 +28,7 @@ public class CashierConsoleUI implements Menu{
                 // Betal regning
                 case "3" -> payFee();
 
-                case "4" -> IO.println(monthlyPayment());
+                case "4" -> IO.println(sendMonthlyPayment());
 
                 case "0" -> {
                     return;
@@ -51,12 +51,7 @@ public class CashierConsoleUI implements Menu{
 
     // Cashier options
     private int contingent() {
-        ArrayList<Member> memberList = delfinen.getMemberList();
-        int yearlyContingent = 0;
-        for (Member member : memberList) {
-            yearlyContingent += member.calculateMemberFee();
-        }
-        return yearlyContingent;
+        return delfinen.calculateYearlyContingent();
     }
 
     private void findOverdueMembers() {
@@ -83,8 +78,8 @@ public class CashierConsoleUI implements Menu{
         } else IO.println("Betaling mislykkedes \n");
     }
 
-    private String monthlyPayment() {
-        if (delfinen.monthlyPayment()) {
+    private String sendMonthlyPayment() {
+        if (delfinen.sendMonthlyPayment()) {
             return "Ny mådentlig afgift er sendt afsted \n";
         }
         return "Det er ikke en ny måned. Afgiften er ikke sendt afsted \n";
