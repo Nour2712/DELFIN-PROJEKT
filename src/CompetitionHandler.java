@@ -36,7 +36,7 @@ public class CompetitionHandler {
             return false;
         }
 
-        leaderboardHandler.addSwimResult(competition.getAgeGroup(), result.discipline(), result);
+        leaderboardHandler.addSwimResult(competition.getAgeGroup(), competition.getDiscipline(), result);
         return true;
     }
 

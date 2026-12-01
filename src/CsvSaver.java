@@ -3,6 +3,7 @@ import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.time.format.DateTimeFormatter;
+import java.util.ArrayList;
 import java.util.List;
 
 public class CsvSaver {
@@ -84,4 +85,53 @@ public class CsvSaver {
             }
         }
     }
+    //leaderboarder csv-saver
+    public String toCsvLeaderboard(Leaderboard leaderboard) {
+        if (leaderboard.getLeaderboard().isEmpty()) {
+            return "empty" + delimiter +
+                    leaderboard.getAgeGroup() + delimiter +
+                    leaderboard.getDiscipline();
+        }
+        else {
+            return  swimresultListToCsv(leaderboard.getLeaderboard()) + delimiter +
+                    leaderboard.getAgeGroup() + delimiter +
+                    leaderboard.getDiscipline();
+
+        }
+    }
+    //hjælpemetoder til at gemme csv-data fra leaderboard-listerne
+    private String swimResultToCsv(SwimResult swimResult){
+        return swimResult.memberID() + ":" +
+                swimResult.time() + ":" +
+                swimResult.date();
+    }
+
+    private String swimresultListToCsv(ArrayList<SwimResult> swimResults) {
+        String list = "";
+        for (SwimResult sr : swimResults) {
+            if (swimResults.getFirst() == sr) {
+                list += swimResultToCsv(sr);
+            } else {
+                list += ";" + swimResultToCsv(sr);
+            }
+        }
+        return list;
+    }
+
+
+    public void saveLeaderboards(List<Leaderboard> leaderboardList) throws IOException {
+        Path file = folder.resolve("leaderboards.csv");   // csvFiles/leaderboards.csv
+        Files.createDirectories(folder);
+
+        try (BufferedWriter writer = Files.newBufferedWriter(file)) {
+            writer.write("swimresult, agegroup, discipline");
+            writer.newLine();
+
+            for (Leaderboard leaderboard : leaderboardList) {
+                writer.write(toCsvLeaderboard(leaderboard));
+                writer.newLine();
+            }
+        }
+    }
+
 }

@@ -57,4 +57,8 @@ public class LeaderboardHandler {
         }
         return null;
     }
+
+    public ArrayList<Leaderboard> getLeaderboardList() {
+        return leaderboardList;
+    }
 }

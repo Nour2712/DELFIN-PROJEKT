@@ -7,6 +7,7 @@ Path folder = Path.of("csvFiles");
         CsvLoader loader = new CsvLoader(folder);
         List<Member> memberList = loader.loadMember();
         List<Coach> coachList = loader.loadCoach();
+        List<Leaderboard> leaderboardList = loader.loadLeaderboard();
 
         for (Member member : memberList) {
             delfinen.addMember(member);
@@ -18,7 +19,7 @@ Path folder = Path.of("csvFiles");
         // Link elever til coaches via coachId
         for (Coach coach : coachList) {
             for (Member member : memberList) {
-                if (member instanceof CompetitiveMember competitiveMember && competitiveMember.getId() == coach.getId()) {
+                if (member instanceof CompetitiveMember competitiveMember && competitiveMember.getCoachId() == coach.getId()) {
                     coach.addStudent(competitiveMember);
                 }
             }
@@ -36,21 +37,31 @@ Path folder = Path.of("csvFiles");
     CompetitiveMember nicolaj = new CompetitiveMember("Nicolaj", 69, "password", LocalDate.of(2008, 1, 1), true, 1);
     CompetitiveMember nour = new CompetitiveMember("Nour", 67, "password", LocalDate.of(1872, 12, 27), true, 1);
 
-//    delfinen.addMember(amalie);
-//    delfinen.addMember(zakarias);
-//    delfinen.addMember(nicolaj);
-//    delfinen.addMember(nour);
+    delfinen.addMember(amalie);
+    delfinen.addMember(zakarias);
+    delfinen.addMember(nicolaj);
+    delfinen.addMember(nour);
 
     coachEksempel.addStudent(nicolaj);
     coachEksempel.addStudent(nour);
 
-consoleUI.run();
+    SwimTime swimTime1 = new SwimTime(2, 33, 22);
+    SwimResult swim1 = new SwimResult(420, swimTime1, LocalDate.now());
+    SwimTime swimTime2 = new SwimTime(1, 42, 42);
+    SwimResult swim2 = new SwimResult(67, swimTime2, LocalDate.now());
+
+    delfinen.addSwimResultTraining(nour.getAgeGroup(), Discipline.CRAWL, swim2);
+    delfinen.addSwimResultTraining(amalie.getAgeGroup(), Discipline.CRAWL, swim1);
+
+
+    consoleUI.run();
 
     //vi gemmer dataen til sidst så den ikke laver dobbeltfelter
     try {
         CsvSaver saver = new CsvSaver(folder);
         saver.saveMember(delfinen.getMemberList());
         saver.saveCoach(delfinen.getCoachList());
+        saver.saveLeaderboards(delfinen.getLeaderboardList());
         IO.println("Data gemt");
     } catch (IOException e) {
         System.err.println("Fejl ved save: " + e.getMessage());

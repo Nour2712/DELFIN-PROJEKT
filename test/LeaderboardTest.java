@@ -9,7 +9,7 @@ import static org.junit.jupiter.api.Assertions.*;
 class LeaderboardTest {
 
     private SwimResult createResult(int memberID, SwimTime swimTime) {
-        return new SwimResult(memberID, Discipline.CRAWL, swimTime, LocalDate.parse("2026-01-01"));
+        return new SwimResult(memberID, swimTime, LocalDate.parse("2026-01-01"));
     }
 
     @Test

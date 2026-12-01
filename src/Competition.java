@@ -22,7 +22,7 @@ public class Competition {
 
     public SwimResult addSwimResult(int memberID, SwimTime timeSec) {
 
-        SwimResult newResult = new SwimResult(memberID, discipline, timeSec, localDate);
+        SwimResult newResult = new SwimResult(memberID, timeSec, localDate);
         SwimResult previousResult = null;
         boolean memberIsCompeting = false;
 
@@ -72,6 +72,10 @@ public class Competition {
 
     public AgeGroup getAgeGroup() {
         return ageGroup;
+    }
+
+    public Discipline getDiscipline() {
+        return discipline;
     }
 
     public boolean competitorExists(int memberID) {
