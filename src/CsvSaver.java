@@ -133,5 +133,48 @@ public class CsvSaver {
             }
         }
     }
+    // Competition-saver
+    public String toCsvCompetition(Competition competition) {
+        // Deltagere som "id;id;id"
+        String competitors = "empty";
+        ArrayList<CompetitiveMember> competitorList = competition.getCompetitorList();
+        if (!competitorList.isEmpty()) {
+            competitors = "";
+            for (int i = 0; i < competitorList.size(); i++) {
+                if (i > 0) {
+                    competitors += ";";
+                }
+                competitors += competitorList.get(i).getId();
+            }
+        }
+
+        // Resultater
+        String placements = "empty";
+        if (!competition.getPlacementList().isEmpty()) {
+            placements = swimresultListToCsv(competition.getPlacementList());
+        }
+
+        return competition.getCompetitionName() + delimiter +
+                competition.getDiscipline() + delimiter +
+                competition.getAgeGroup() + delimiter +
+                competition.getCompetitionDate() + delimiter +
+                placements + delimiter +
+                competitors;
+    }
+
+    public void saveCompetitions(List<Competition> competitionList) throws IOException {
+        Path file = folder.resolve("competitions.csv");   // csvFiles/leaderboards.csv
+        Files.createDirectories(folder);
+
+        try (BufferedWriter writer = Files.newBufferedWriter(file)) {
+            writer.write("competitionName,discipline,agegroup,date,placementList,competitorList");
+            writer.newLine();
+
+            for (Competition competition : competitionList) {
+                writer.write(toCsvCompetition(competition));
+                writer.newLine();
+            }
+        }
+    }
 
 }

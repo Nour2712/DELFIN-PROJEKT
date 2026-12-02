@@ -50,12 +50,18 @@ public class Delfinen {
     // --------------------------------------------------
 
     public void createCompetition(String competitionName, Discipline discipline, AgeGroup ageGroup,
-                                  LocalDate localDate, ArrayList<CompetitiveMember> competitorList) {
-        competitionHandler.createCompetition(competitionName, discipline, ageGroup, localDate, competitorList);
+                                  LocalDate localDate, ArrayList<CompetitiveMember> competitorList,
+                                  ArrayList<SwimResult> placementList) {
+        competitionHandler.createCompetition(competitionName, discipline, ageGroup, localDate,
+                competitorList, placementList);
     }
 
     public boolean addSwimResultCompetition(String competitionName, int memberID, SwimTime timeSec) {
         return competitionHandler.addSwimResult(competitionName, memberID, timeSec);
+    }
+
+    public void loadCompetitions(List<Competition> loaded) {
+        competitionHandler.loadCompetitions(loaded);
     }
 
     public ArrayList<SwimResult> getPlacementList(String competitionName) {
@@ -96,6 +102,16 @@ public class Delfinen {
 
     public ArrayList<Member> getMemberList() {
         return memberList;
+    }
+
+    public ArrayList<CompetitiveMember> findCompetitiveMembers() {
+        ArrayList<CompetitiveMember> competitiveMembers = new ArrayList<>();
+        for (Member member : memberList) {
+            if (member instanceof CompetitiveMember) {
+                competitiveMembers.add((CompetitiveMember) member);
+            }
+        }
+        return competitiveMembers;
     }
 
     public ArrayList<Coach> getCoachList() {

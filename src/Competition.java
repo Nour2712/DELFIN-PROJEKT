@@ -8,16 +8,18 @@ public class Competition {
     private Discipline discipline;
     private AgeGroup ageGroup;
     private LocalDate localDate;
-    private ArrayList<SwimResult> placementList = new ArrayList<>();
+    private ArrayList<SwimResult> placementList;
     private ArrayList<CompetitiveMember> competitorList;
 
     public Competition(String competitionName, Discipline discipline, AgeGroup ageGroup,
-                       LocalDate localDate, ArrayList<CompetitiveMember> competitorList) {
+                       LocalDate localDate, ArrayList<CompetitiveMember> competitorList,
+                       ArrayList<SwimResult> placementList) {
         this.competitionName = competitionName;
         this.discipline = discipline;
         this.ageGroup = ageGroup;
         this.localDate = localDate;
         this.competitorList = competitorList;
+        this.placementList = placementList;
     }
 
     public SwimResult addSwimResult(int memberID, SwimTime timeSec) {
@@ -76,6 +78,14 @@ public class Competition {
 
     public Discipline getDiscipline() {
         return discipline;
+    }
+
+    public LocalDate getCompetitionDate() {
+        return localDate;
+    }
+
+    public ArrayList<CompetitiveMember> getCompetitorList() {
+        return competitorList;
     }
 
     public boolean competitorExists(int memberID) {
