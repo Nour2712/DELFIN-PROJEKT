@@ -24,6 +24,9 @@ Path folder = Path.of("csvFiles");
                 }
             }
         }
+
+        delfinen.loadLeaderboards(leaderboardList);
+
         IO.println("Data indlæst (" + memberList.size() + " medlemmer)");
     } catch (IOException e) {
         System.err.println("Kunne ikke loade: " + e.getMessage());

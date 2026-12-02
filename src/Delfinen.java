@@ -1,5 +1,6 @@
 import java.time.LocalDate;
 import java.util.ArrayList;
+import java.util.List;
 
 public class Delfinen {
     private ArrayList<Member> memberList = new ArrayList<Member>();
@@ -36,8 +37,12 @@ public class Delfinen {
         leaderboardHandler.addSwimResult(ageGroup, discipline, swimResult);
     }
 
-    public Leaderboard findLeaderboard(Discipline discipline, AgeGroup ageGroup) {
-        return leaderboardHandler.findLeaderboard(discipline, ageGroup);
+    public Leaderboard findLeaderboard(AgeGroup ageGroup, Discipline discipline) {
+        return leaderboardHandler.findLeaderboard(ageGroup, discipline);
+    }
+
+    public void loadLeaderboards(List<Leaderboard> loadedLeaderboardList) {
+        leaderboardHandler.loadResults(loadedLeaderboardList);
     }
 
     // --------------------------------------------------

@@ -182,7 +182,7 @@ public class CoachConsoleUI implements Menu {
                 default -> ageGroup = null;
             }
         }
-        Leaderboard leaderboard = delfinen.findLeaderboard(discipline, ageGroup);
+        Leaderboard leaderboard = delfinen.findLeaderboard(ageGroup, discipline);
         if (leaderboard == null || leaderboard.getLeaderboard().isEmpty()) {
             IO.println("Ingen resultater");
         } else {

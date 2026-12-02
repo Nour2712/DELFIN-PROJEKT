@@ -19,6 +19,6 @@ public record SwimTime(int minutes, int seconds, int millis) implements Comparab
 
     @Override
     public String toString() {
-        return String.format("%d:%02d.%03d", minutes, seconds, millis);
+        return String.format("%d.%02d.%03d", minutes, seconds, millis);
     }
 }
