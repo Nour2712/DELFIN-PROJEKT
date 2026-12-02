@@ -151,15 +151,18 @@ public class CsvLoader {
             Discipline discipline = Discipline.parse(disciplineStr);
             ArrayList<SwimResult> leaderboardList = new ArrayList<>();
 
-            String[] leaderboardParts = leaderboardStr.split(";");
-            for (int i = 0; i < leaderboardParts.length; i++) {
-                String[] swimresultParts = leaderboardParts[i].split(":");
-                int id = Integer.parseInt(swimresultParts[0]);
-                SwimTime swimTime = SwimTime.parse(swimresultParts[1]);
-                LocalDate date = LocalDate.parse(swimresultParts[2]);
-                SwimResult swimResult = new SwimResult(id, swimTime, date);
-                leaderboardList.add(swimResult);
+            if (!leaderboardStr.equals("empty")) {
+                String[] leaderboardParts = leaderboardStr.split(";");
+                for (int i = 0; i < leaderboardParts.length; i++) {
+                    String[] swimresultParts = leaderboardParts[i].split(":");
+                    int id = Integer.parseInt(swimresultParts[0]);
+                    SwimTime swimTime = SwimTime.parse(swimresultParts[1]);
+                    LocalDate date = LocalDate.parse(swimresultParts[2]);
+                    SwimResult swimResult = new SwimResult(id, swimTime, date);
+                    leaderboardList.add(swimResult);
+                }
             }
+
             Leaderboard leaderboard = new Leaderboard(leaderboardList, ageGroup, discipline);
             return leaderboard;
         } catch (Exception e) {
