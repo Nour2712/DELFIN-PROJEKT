@@ -26,6 +26,8 @@ Path folder = Path.of("csvFiles");
         }
 
         delfinen.loadLeaderboards(leaderboardList);
+        List<Competition> competitionList = loader.loadCompetition(memberList);
+        delfinen.loadCompetitions(competitionList);
 
         IO.println("Data indlæst (" + memberList.size() + " medlemmer)");
     } catch (IOException e) {
@@ -56,7 +58,6 @@ Path folder = Path.of("csvFiles");
     delfinen.addSwimResultTraining(nour.getAgeGroup(), Discipline.CRAWL, swim2);
     delfinen.addSwimResultTraining(amalie.getAgeGroup(), Discipline.CRAWL, swim1);
 
-
     consoleUI.run();
 
     //vi gemmer dataen til sidst så den ikke laver dobbeltfelter
@@ -65,6 +66,7 @@ Path folder = Path.of("csvFiles");
         saver.saveMember(delfinen.getMemberList());
         saver.saveCoach(delfinen.getCoachList());
         saver.saveLeaderboards(delfinen.getLeaderboardList());
+        saver.saveCompetitions(delfinen.getCompetitionList());
         IO.println("Data gemt");
     } catch (IOException e) {
         System.err.println("Fejl ved save: " + e.getMessage());

@@ -1,6 +1,7 @@
 import java.time.Duration;
 import java.time.LocalDate;
 import java.util.ArrayList;
+import java.util.List;
 
 public class CompetitionHandler {
     private ArrayList<Competition> competitionList = new ArrayList<>();
@@ -11,9 +12,10 @@ public class CompetitionHandler {
     }
 
     public void createCompetition(String competitionName, Discipline discipline, AgeGroup ageGroup,
-                                  LocalDate localDate, ArrayList<CompetitiveMember> competitorList) {
+                                  LocalDate localDate, ArrayList<CompetitiveMember> competitorList,
+                                  ArrayList<SwimResult> placementList) {
         Competition competition = new Competition(competitionName, discipline, ageGroup,
-                localDate, competitorList);
+                localDate, competitorList, placementList);
         competitionList.add(competition);
     }
 
@@ -38,6 +40,12 @@ public class CompetitionHandler {
 
         leaderboardHandler.addSwimResult(competition.getAgeGroup(), competition.getDiscipline(), result);
         return true;
+    }
+
+    public void loadCompetitions(List<Competition> loaded) {
+        for (Competition competition : loaded) {
+            competitionList.add(competition);
+        }
     }
 
     public ArrayList<SwimResult> getPlacementList(String competitionName) {

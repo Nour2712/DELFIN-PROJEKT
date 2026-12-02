@@ -13,7 +13,9 @@ class CompetitionTest {
     }
 
     private Competition createCompetition(ArrayList<CompetitiveMember>competitors) {
-        return new Competition("Testkonkurrence", Discipline.CRAWL, AgeGroup.JUNIOR, LocalDate.parse("2026-01-01"), competitors);
+        ArrayList<SwimResult> placementList= new ArrayList<>();
+        return new Competition("Testkonkurrence", Discipline.CRAWL, AgeGroup.JUNIOR, LocalDate.parse("2026-01-01"),
+                competitors, placementList);
     }
 
     @Test

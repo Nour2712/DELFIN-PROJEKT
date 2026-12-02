@@ -328,7 +328,7 @@ public class CoachConsoleUI implements Menu {
                 localDate = LocalDate.parse(localDateStr);
                 invalidInput = false;
             } catch (IllegalArgumentException iae) {
-                IO.println("Disciplinen eller aldersgruppen findes ikke. Prøv igen");
+                IO.println("Disciplinen eller aldersgruppen findes ikke. Prøv igen \n");
             } catch (DateTimeParseException dtpe) {
                 IO.println("Forkert datoformat. Prøv igen");
             }
@@ -336,12 +336,17 @@ public class CoachConsoleUI implements Menu {
 
         ArrayList<CompetitiveMember> competitors = new ArrayList<>();
         for (CompetitiveMember cm : coach.getStudents()) {
+            AgeGroup memberAgeGroup = cm.getAgeGroup();
+            if (memberAgeGroup.equals(AgeGroup.SENIOR_PLUS)) {
+                memberAgeGroup = AgeGroup.SENIOR;
+            }
             if (cm.getAgeGroup() == ageGroup) {
                 competitors.add(cm);
             }
         }
 
-        delfinen.createCompetition(competitionName, discipline, ageGroup, localDate, competitors);
+        ArrayList<SwimResult> placementList = new ArrayList<>();
+        delfinen.createCompetition(competitionName, discipline, ageGroup, localDate, competitors, placementList);
     }
 
     // --------------------------------------------------

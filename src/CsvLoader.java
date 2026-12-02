@@ -1,6 +1,5 @@
 import java.io.BufferedReader;
 import java.io.IOException;
-import java.lang.reflect.Array;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.time.LocalDate;
@@ -197,5 +196,80 @@ public class CsvLoader {
             }
         }
         return leaderboards;
+    }
+
+    private Competition fromCsvCompetition(String line, List<Member> allMembers) {
+        String[] parts = line.split(delimiter, -1);
+        if (parts.length < 6) return null;
+
+        try {
+            String name = parts[0].trim();
+            Discipline discipline = Discipline.parse(parts[1].trim());
+            AgeGroup ageGroup = AgeGroup.parse(parts[2].trim());
+            LocalDate localDate = LocalDate.parse(parts[3].trim());
+            String placementStr = parts[4].trim();
+            String competitorStr = parts[5].trim();
+
+            // Resultater
+            ArrayList<SwimResult> placementList = new ArrayList<>();
+            if (!placementStr.equals("empty")) {
+                String[] placementParts = placementStr.split(";");
+                for (int i = 0; i < placementParts.length; i++) {
+                    String[] sr = placementParts[i].split(":");
+                    int id = Integer.parseInt(sr[0]);
+                    SwimTime swimTime = SwimTime.parse(sr[1]);
+                    LocalDate date = LocalDate.parse(sr[2]);
+                    placementList.add(new SwimResult(id, swimTime, date));
+                }
+            }
+
+            // Deltagere
+            ArrayList<CompetitiveMember> competitorList = new ArrayList<>();
+            if (!competitorStr.equals("empty")) {
+                String[] competitorIds = competitorStr.split(";");
+                for (int i = 0; i < competitorIds.length; i++) {
+                    int id = Integer.parseInt(competitorIds[i].trim());
+                    for (Member member : allMembers) {
+                        if (member.getId() == id && member instanceof CompetitiveMember) {
+                            competitorList.add((CompetitiveMember) member);
+                        }
+                    }
+                }
+            }
+
+            return new Competition(name, discipline, ageGroup, localDate, competitorList, placementList);
+
+        } catch (Exception e) {
+            System.err.println("Kunne ikke parse competition-linje: " + line);
+            return null;
+        }
+    }
+
+    public List<Competition> loadCompetition(List<Member> allMembers) throws IOException {
+        Path file = folder.resolve("competitions.csv");
+        List<Competition> competitions = new ArrayList<>();
+
+        if (!Files.exists(file)) {
+            System.out.println("Kunne ikke finde 'competitions.csv'. Starter med tom liste");
+            return competitions;
+        }
+        try (BufferedReader reader = Files.newBufferedReader(file)) {
+            String line;
+            boolean firstLine = true;
+
+            while ((line = reader.readLine()) != null) {
+                if (firstLine) {
+                    firstLine = false;
+                    continue;
+                }
+                if (line.isBlank()) continue;
+
+                Competition competition = fromCsvCompetition(line, allMembers);
+                if (competition != null) {
+                    competitions.add(competition);
+                }
+            }
+        }
+        return competitions;
     }
 }
