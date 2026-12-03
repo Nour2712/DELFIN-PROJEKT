@@ -23,6 +23,15 @@ public class CsvSaver {
         String type = (member instanceof CompetitiveMember) ? "COMPETITIVE" : "EXERCISE";
         int coachId = (member instanceof CompetitiveMember competitiveMember) ? competitiveMember.getCoachId() : 0;
 
+        String disciplines = "";
+        if (member instanceof CompetitiveMember cm) {
+            for (int i = 0; i < cm.getDisciplineList().size(); i++) {
+                if (i > 0) disciplines += ";";
+                disciplines += cm.getDisciplineList().get(i);
+            }
+        }
+        if (disciplines.isEmpty()) disciplines = "empty";
+
         return type + delimiter +
                 member.getName() + delimiter +
                 member.getId() + delimiter +
@@ -30,8 +39,8 @@ public class CsvSaver {
                 member.getPassword() + delimiter +
                 member.getIsActive() + delimiter +
                 member.getMissingPayments() + delimiter +
-                type + delimiter +
-                coachId;
+                coachId + delimiter +
+                disciplines;
     }
 
     public void saveMember(List<Member> csvMemberList) throws IOException {
@@ -40,7 +49,7 @@ public class CsvSaver {
 
         try (BufferedWriter writer = Files.newBufferedWriter(file)) {
             //header så vi kan se hvilken data der er hvad:
-            writer.write("type, name, id, birthdate, password, isActive, missingPayments, type, coachId");
+            writer.write("type, name, id, birthdate, password, isActive, missingPayments, coachId, disciplines");
             writer.newLine();
 
             for (Member member : csvMemberList) {

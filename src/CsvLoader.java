@@ -65,18 +65,18 @@ public class CsvLoader {
             boolean isActive = Boolean.parseBoolean(part[5].trim());
             double missingPayments = Double.parseDouble(part[6].trim());
             int coachId = Integer.parseInt(part[7].trim());
-            String disciplineList = part[8].trim();
+            String disciplineStr = part[8].trim();
 
-            String[] disciplines = disciplineList.split(";".trim());
-            ArrayList<Discipline> compMemberDisciplineList = new ArrayList<>();
-
-            for (int i = 0; i < disciplines.length; i++) {
-                compMemberDisciplineList.add(Discipline.parse(disciplines[i]));
+            ArrayList<Discipline> disciplines = new ArrayList<>();
+            if (!disciplineStr.equals("empty")) {
+                for (String d : disciplineStr.split(";")) {
+                    disciplines.add(Discipline.parse(d.trim()));
+                }
             }
 
             Member member;
             if ("COMPETITIVE".equalsIgnoreCase(type)) {
-                member = new CompetitiveMember(name, id, password, birthdate, isActive, coachId, compMemberDisciplineList);
+                member = new CompetitiveMember(name, id, password, birthdate, isActive, coachId, disciplines);
             } else {
                 member = new ExcerciseMember(name, id, password, birthdate, isActive);
             }
@@ -126,24 +126,11 @@ public class CsvLoader {
             String name = parts[0].trim();
             int id = Integer.parseInt(parts[1].trim());
             String password = parts[2].trim();
-            String students = parts[3].trim();
+            // students (parts[3]) ignoreres her
 
-            String[] studentIDs = students.split(";");
-            //TODO Andreas vrøvl skal rewrites hårdt (BEHOLD)
-            ArrayList<CompetitiveMember> studentsOfCoach = new ArrayList<>();
-            for (int i = 0; i <= studentIDs.length; i++) {
-                for (Member member : loadMember()) {
-                    if (member.getId() == Integer.parseInt(studentIDs[i])) {
-                        studentsOfCoach.add((CompetitiveMember) member);
-                    }
-                }
-            }
-
-            Coach coach = new Coach(name, id, password, studentsOfCoach);
-
-            return coach;
+            return new Coach(name, id, password);
         } catch (Exception e) {
-            System.err.println("Kunne ikke parse coach-linje: " + line);
+            System.err.println("Kunne ikke parse coach: " + line);
             return null;
         }
     }
