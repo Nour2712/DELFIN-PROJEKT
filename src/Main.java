@@ -35,7 +35,9 @@ Path folder = Path.of("csvFiles");
         System.err.println("Kunne ikke loade: " + e.getMessage());
     }
 
+
     //eksempel data
+/*
     Coach coachEksempel = new Coach("Coach Daniels", 1, "password");
     delfinen.getCoachList().add(coachEksempel);
     ExcerciseMember amalie = new ExcerciseMember("Amalie", 420, "password", LocalDate.of(2000, 3, 16), true);
@@ -63,6 +65,7 @@ Path folder = Path.of("csvFiles");
 
     delfinen.addSwimResultTraining(nour.getAgeGroup(), Discipline.CRAWL, swim2);
     delfinen.addSwimResultTraining(amalie.getAgeGroup(), Discipline.CRAWL, swim1);
+ */
 
     consoleUI.run();
 
