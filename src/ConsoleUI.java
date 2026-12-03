@@ -1,5 +1,6 @@
 import java.time.LocalDate;
 import java.time.format.DateTimeParseException;
+import java.util.ArrayList;
 
 public class ConsoleUI {
 
@@ -102,7 +103,29 @@ public class ConsoleUI {
 
         Member member;
         if (memberType.equals("2")) {
-            CompetitiveMember cm = new CompetitiveMember(name, id, password, birthdate, true, 0);
+            ArrayList<Discipline> disciplineList = new ArrayList<>();
+            ArrayList<Discipline> availableDisciplines = new ArrayList<>();
+            for (Discipline discipline : Discipline.values()) {
+                availableDisciplines.add(discipline);
+            }
+            boolean addingDisciplines = true;
+            while (addingDisciplines) {
+                int option = readInt("Hvilke discipliner vil du tilføje. \n" +
+                        "'1' er den første valgmulighed. \n" +
+                        "'0' for at færdiggøre \n" +
+                        availableDisciplines + "\n");
+                if (option == 0) {
+                    addingDisciplines = false;
+                } else {
+                    if (option <= availableDisciplines.size() && option > 0) {
+                        Discipline discipline = availableDisciplines.get(option - 1);
+                        disciplineList.add(discipline);
+                        availableDisciplines.remove(discipline);
+                    }
+                }
+            }
+
+            CompetitiveMember cm = new CompetitiveMember(name, id, password, birthdate, true, 0, disciplineList);
             member = cm;
         } else {
             member = new ExcerciseMember(name, id, password, birthdate, true);
