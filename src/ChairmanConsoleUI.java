@@ -12,29 +12,30 @@ public class ChairmanConsoleUI implements Menu {
     }
 
     public void run() {
+        boolean running = true;
+        IO.println("Velkommen chairman");
 
-    }
+        while (running) {
+            IO.println("");
+            String option = IO.readln(chairmanMenu());
 
-    private void chairmanMenu(){
-        IO.println("Tast 1 for at oprette/registrere et nyt medlem");
-        IO.println("Tast 2 for at se alle nuværende medlemmer");
-        IO.println("Tast 3 for at vende tilbage til login");
-    }
-
-    private void showMenu() {
-        String option = IO.readln("Indtast valgmulighed med tal: ");
-        switch (option) {
-            case "1" -> registerMember();
-            case "2" -> showMembers();
-            default -> {
-                if (option.equalsIgnoreCase("1") || option.equalsIgnoreCase("2")) {
-                    IO.println("Fejl i input, prøv at indtaste igen");
-                }
+            switch (option) {
+                case "1" -> registerMember();
+                case "2" -> showMembers();
+                case "0" -> running = false;
+                default -> IO.println("Ugyldigt input \n");
             }
         }
     }
 
-    public Member registerMember(){
+    private String chairmanMenu() {
+        return "1: Registrer et nyt medlem \n" +
+                "2: Se alle medlemmer\n" +
+                "0: Afslut \n";
+    }
+
+
+    public Member registerMember() {
         String name = IO.readln("Indtast medlemmets navn: ");
         int newMemberId = nextMemberId();
         LocalDate birthdate = InputReader.readDate("Indtast medlemmets fødselsdato: ");
@@ -77,8 +78,8 @@ public class ChairmanConsoleUI implements Menu {
         return member;
     }
 
-    public void showMembers(){
-        for (Member member : memberList){
+    public void showMembers() {
+        for (Member member : memberList) {
             IO.println(member);
         }
     }
