@@ -341,12 +341,18 @@ public class CoachConsoleUI implements Menu {
                 memberAgeGroup = AgeGroup.SENIOR;
             }
             if (cm.getAgeGroup() == ageGroup) {
-                competitors.add(cm);
+                if (cm.hasDiscipline(discipline)) {
+                    competitors.add(cm);
+                }
             }
         }
 
-        ArrayList<SwimResult> placementList = new ArrayList<>();
-        delfinen.createCompetition(competitionName, discipline, ageGroup, localDate, competitors, placementList);
+        if (competitors.isEmpty()) {
+            IO.println("Ingen af dine elever kan deltage i denne konkurence");
+        } else {
+            ArrayList<SwimResult> placementList = new ArrayList<>();
+            delfinen.createCompetition(competitionName, discipline, ageGroup, localDate, competitors, placementList);
+        }
     }
 
     // --------------------------------------------------

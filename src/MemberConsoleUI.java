@@ -1,3 +1,5 @@
+import java.util.ArrayList;
+
 public class MemberConsoleUI implements Menu {
 
     private Delfinen delfinen;
@@ -95,5 +97,81 @@ public class MemberConsoleUI implements Menu {
     // Viser medlemmets personlige oplysninger
     private void personalInfo() {
         IO.println(member); // (bruger toStrin fra Member)
+        if (member instanceof CompetitiveMember) {
+            boolean showDisciplineMenu = true;
+            while (showDisciplineMenu) {
+                CompetitiveMember cm = (CompetitiveMember) member;
+                for (Discipline discipline : cm.getDisciplineList()) {
+                    IO.println(discipline + ", ");
+                }
+
+                String option = IO.readln(disciplineMenu());
+                switch (option) {
+                    case "1" -> {
+                        boolean addingDisciplines = true;
+
+                        ArrayList<Discipline> availableDisciplines = new ArrayList<>();
+                        for (Discipline discipline : Discipline.values()) {
+                            if (!cm.hasDiscipline(discipline)) {
+                                availableDisciplines.add(discipline);
+                            }
+                        }
+
+                        while (addingDisciplines) {
+                            int disciplinOption = readInt("Hvilke discipliner vil du tilføje. \n" +
+                                    "'1' er den første valgmulighed. \n" +
+                                    "0: Gå tilbage \n" +
+                                    availableDisciplines + "\n");
+                            if (disciplinOption == 0) {
+                                addingDisciplines = false;
+                            } else {
+                                if (disciplinOption <= availableDisciplines.size() && disciplinOption > 0) {
+                                    Discipline discipline = availableDisciplines.get(disciplinOption - 1);
+                                    cm.addDiscipline(discipline);
+                                    availableDisciplines.remove(discipline);
+                                }
+                            }
+                        }
+                    }
+
+                    case "2" -> {
+                        boolean removingDisciplines = true;
+                        while (removingDisciplines) {
+                            int disciplinOption = readInt("Hvilke discipliner vil du fjerne. \n" +
+                                    "'1' er den første valgmulighed. \n" +
+                                    "0: Gå tilbage \n" +
+                                    cm.getDisciplineList() + "\n");
+                            if (disciplinOption == 0) {
+                                removingDisciplines = false;
+                            } else {
+                                if (disciplinOption <= cm.getDisciplineList().size() && disciplinOption > 0) {
+                                    Discipline discipline = cm.getDisciplineList().get(disciplinOption - 1);
+                                    cm.removeDiscipline(discipline);
+                                }
+                            }
+                        }
+                    }
+
+                    case "0" -> showDisciplineMenu = false;
+                    default -> {}
+                }
+            }
+        }
+    }
+
+    private String disciplineMenu() {
+        return "1: Tilføj disciplin \n" +
+                "2: Fjern disciplin \n" +
+                "0: Gå tilbage \n";
+    }
+
+    private int readInt(String prompt) {
+        while (true) {
+            try {
+                return Integer.parseInt(IO.readln(prompt).trim());
+            } catch (NumberFormatException e) {
+                IO.println("Indtast venligst et helt tal");
+            }
+        }
     }
 }
