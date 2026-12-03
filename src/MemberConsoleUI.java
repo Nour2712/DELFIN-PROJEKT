@@ -118,7 +118,7 @@ public class MemberConsoleUI implements Menu {
                         }
 
                         while (addingDisciplines) {
-                            int disciplinOption = readInt("Hvilke discipliner vil du tilføje. \n" +
+                            int disciplinOption = InputReader.readInt("Hvilke discipliner vil du tilføje. \n" +
                                     "'1' er den første valgmulighed. \n" +
                                     "0: Gå tilbage \n" +
                                     availableDisciplines + "\n");
@@ -137,7 +137,7 @@ public class MemberConsoleUI implements Menu {
                     case "2" -> {
                         boolean removingDisciplines = true;
                         while (removingDisciplines) {
-                            int disciplinOption = readInt("Hvilke discipliner vil du fjerne. \n" +
+                            int disciplinOption = InputReader.readInt("Hvilke discipliner vil du fjerne. \n" +
                                     "'1' er den første valgmulighed. \n" +
                                     "0: Gå tilbage \n" +
                                     cm.getDisciplineList() + "\n");
@@ -163,15 +163,5 @@ public class MemberConsoleUI implements Menu {
         return "1: Tilføj disciplin \n" +
                 "2: Fjern disciplin \n" +
                 "0: Gå tilbage \n";
-    }
-
-    private int readInt(String prompt) {
-        while (true) {
-            try {
-                return Integer.parseInt(IO.readln(prompt).trim());
-            } catch (NumberFormatException e) {
-                IO.println("Indtast venligst et helt tal");
-            }
-        }
     }
 }

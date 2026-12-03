@@ -67,11 +67,8 @@ public class CashierConsoleUI implements Menu{
     }
 
     private void payFee() {
-        String memberIdStr = IO.readln("Indtast medlems ID \n");
-        int memberID = Integer.parseInt(memberIdStr);
-
-        String amountStr = IO.readln("Indtast beløb \n");
-        double amount = Double.parseDouble(amountStr);
+        int memberID = InputReader.readInt("Indtast medlems ID \n");
+        double amount = InputReader.readDouble("Indtast beløb \n");
 
         if (delfinen.payFee(memberID, amount)) {
             IO.println("Betaling gennemført \n");
