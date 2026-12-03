@@ -73,4 +73,12 @@ public class Payment {
         }
         return missingPaymentMembers;
     }
+
+    public Month getMonth() {
+        return month;
+    }
+
+    public void setMonth(Month month) {
+        this.month = month;
+    }
 }

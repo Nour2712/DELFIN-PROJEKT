@@ -8,6 +8,7 @@ Path folder = Path.of("csvFiles");
         List<Member> memberList = loader.loadMember();
         List<Coach> coachList = loader.loadCoach();
         List<Leaderboard> leaderboardList = loader.loadLeaderboard();
+        delfinen.setMonth(loader.loadMonth());
 
         for (Member member : memberList) {
             delfinen.addMember(member);
@@ -39,8 +40,13 @@ Path folder = Path.of("csvFiles");
     delfinen.getCoachList().add(coachEksempel);
     ExcerciseMember amalie = new ExcerciseMember("Amalie", 420, "password", LocalDate.of(2000, 3, 16), true);
     ExcerciseMember zakarias = new ExcerciseMember("Zakarias", 911, "password", LocalDate.of(2010, 4, 5), true);
-    CompetitiveMember nicolaj = new CompetitiveMember("Nicolaj", 69, "password", LocalDate.of(2008, 1, 1), true, 1);
-    CompetitiveMember nour = new CompetitiveMember("Nour", 67, "password", LocalDate.of(1872, 12, 27), true, 1);
+    ArrayList<Discipline> disciplines = new ArrayList<>();
+    disciplines.add(Discipline.CRAWL);
+    disciplines.add(Discipline.BACK_CRAWL);
+    disciplines.add(Discipline.BUTTERFLY);
+    disciplines.add(Discipline.BREASTSTROKE);
+    CompetitiveMember nicolaj = new CompetitiveMember("Nicolaj", 69, "password", LocalDate.of(2008, 1, 1), true, 1, disciplines);
+    CompetitiveMember nour = new CompetitiveMember("Nour", 67, "password", LocalDate.of(1872, 12, 27), true, 1, disciplines);
 
     delfinen.addMember(amalie);
     delfinen.addMember(zakarias);
@@ -64,9 +70,11 @@ Path folder = Path.of("csvFiles");
     try {
         CsvSaver saver = new CsvSaver(folder);
         saver.saveMember(delfinen.getMemberList());
+        saver.saveLastMonth(delfinen.getMonth());
         saver.saveCoach(delfinen.getCoachList());
         saver.saveLeaderboards(delfinen.getLeaderboardList());
         saver.saveCompetitions(delfinen.getCompetitionList());
+        saver.saveLastMonth(delfinen.getMonth());
         IO.println("Data gemt");
     } catch (IOException e) {
         System.err.println("Fejl ved save: " + e.getMessage());

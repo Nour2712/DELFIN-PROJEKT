@@ -1,10 +1,13 @@
 import java.io.BufferedReader;
 import java.io.IOException;
+import java.lang.reflect.Array;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.time.LocalDate;
+import java.time.Month;
 import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.List;
 
 public class CsvLoader {
@@ -51,21 +54,29 @@ public class CsvLoader {
     //strukturen til loaderen, der nu ved hvilke felter den skal "scanne" igennem
     private Member fromCsvMember(String line) {
         String[] part = line.split(delimiter, -1);
-        if (part.length < 8) return null;
+        if (part.length < 9) return null;
 
         try {
-            String name = part[0].trim();
-            int id = Integer.parseInt(part[1].trim());
-            LocalDate birthdate = LocalDate.parse(part[2].trim(), dateFormat);
-            String password = part[3].trim();
-            boolean isActive = Boolean.parseBoolean(part[4].trim());
-            double missingPayments = Double.parseDouble(part[5].trim());
-            String type = part[6].trim();
+            String type = part[0].trim();
+            String name = part[1].trim();
+            int id = Integer.parseInt(part[2].trim());
+            LocalDate birthdate = LocalDate.parse(part[3].trim(), dateFormat);
+            String password = part[4].trim();
+            boolean isActive = Boolean.parseBoolean(part[5].trim());
+            double missingPayments = Double.parseDouble(part[6].trim());
             int coachId = Integer.parseInt(part[7].trim());
+            String disciplineList = part[8].trim();
+
+            String[] disciplines = disciplineList.split(";".trim());
+            ArrayList<Discipline> compMemberDisciplineList = new ArrayList<>();
+
+            for (int i = 0; i < disciplines.length; i++) {
+                compMemberDisciplineList.add(Discipline.parse(disciplines[i]));
+            }
 
             Member member;
             if ("COMPETITIVE".equalsIgnoreCase(type)) {
-                member = new CompetitiveMember(name, id, password, birthdate, isActive, coachId);
+                member = new CompetitiveMember(name, id, password, birthdate, isActive, coachId, compMemberDisciplineList);
             } else {
                 member = new ExcerciseMember(name, id, password, birthdate, isActive);
             }
@@ -84,7 +95,7 @@ public class CsvLoader {
         List<Coach> coaches = new ArrayList<>();
 
         if (!Files.exists(file)) {
-            System.out.println("Kunne ikke finde 'coaches.csv'. Starter med tom liste");
+            IO.println("Kunne ikke finde 'coaches.csv'. Starter med tom liste");
             return coaches;
         }
         try (BufferedReader reader = Files.newBufferedReader(file)) {
@@ -175,7 +186,7 @@ public class CsvLoader {
         List<Leaderboard> leaderboards = new ArrayList<>();
 
         if (!Files.exists(file)) {
-            System.out.println("Kunne ikke finde 'leaderboards.csv'. Starter med tom liste");
+            IO.println("Kunne ikke finde 'leaderboards.csv'. Starter med tom liste");
             return leaderboards;
         }
         try (BufferedReader reader = Files.newBufferedReader(file)) {
@@ -250,7 +261,7 @@ public class CsvLoader {
         List<Competition> competitions = new ArrayList<>();
 
         if (!Files.exists(file)) {
-            System.out.println("Kunne ikke finde 'competitions.csv'. Starter med tom liste");
+            IO.println("Kunne ikke finde 'competitions.csv'. Starter med tom liste");
             return competitions;
         }
         try (BufferedReader reader = Files.newBufferedReader(file)) {
@@ -272,4 +283,38 @@ public class CsvLoader {
         }
         return competitions;
     }
+
+    private Month fromCsvMonth(String line) {
+        return Month.valueOf(line);
+    }
+
+    public Month loadMonth() throws IOException  {
+        Path file = folder.resolve("lastMonth.csv");
+        List<Month> months = new ArrayList<>();
+
+        try (BufferedReader reader = Files.newBufferedReader(file)) {
+            String line;
+
+            if (!Files.exists(file)) {
+                IO.println("Kunne ikke finde 'lastMonth.csv'. Viser denne måned");
+                return LocalDate.now().getMonth();
+            }
+                boolean firstLine = true;
+
+                while ((line = reader.readLine()) != null) {
+                    if (firstLine) {
+                        firstLine = false;
+                        continue;
+                    }
+                    if (line.isBlank()) continue;
+
+                    Month month = fromCsvMonth(line);
+                    if (month != null) {
+                        return month;
+                    }
+                }
+            }
+        return months.getFirst();
+    }
+
 }

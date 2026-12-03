@@ -1,4 +1,5 @@
 import java.time.LocalDate;
+import java.time.Month;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -94,6 +95,13 @@ public class Delfinen {
 
     public int calculateMemberFee(Member member) {
         return payment.calculateMemberFee(member);
+    }
+
+    public Month getMonth() {
+        return payment.getMonth();
+    }
+    public void setMonth(Month month) {
+        payment.setMonth(month);
     }
 
     // --------------------------------------------------

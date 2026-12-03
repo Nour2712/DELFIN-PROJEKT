@@ -9,7 +9,12 @@ import static org.junit.jupiter.api.Assertions.*;
 class CompetitionTest {
 
     private CompetitiveMember createMember(int id) {
-        return new CompetitiveMember("Elev", id,"Password1", LocalDate.parse("2010-01-01"), true, 1);
+        ArrayList<Discipline> disciplines = new ArrayList<>();
+        disciplines.add(Discipline.CRAWL);
+        disciplines.add(Discipline.BACK_CRAWL);
+        disciplines.add(Discipline.BUTTERFLY);
+        disciplines.add(Discipline.BREASTSTROKE);
+        return new CompetitiveMember("Elev", id,"Password1", LocalDate.parse("2010-01-01"), true, 1, disciplines);
     }
 
     private Competition createCompetition(ArrayList<CompetitiveMember>competitors) {
