@@ -2,6 +2,8 @@ import java.io.BufferedWriter;
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
+import java.time.LocalDate;
+import java.time.Month;
 import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
 import java.util.List;
@@ -21,7 +23,8 @@ public class CsvSaver {
         String type = (member instanceof CompetitiveMember) ? "COMPETITIVE" : "EXERCISE";
         int coachId = (member instanceof CompetitiveMember competitiveMember) ? competitiveMember.getCoachId() : 0;
 
-        return member.getName() + delimiter +
+        return type + delimiter +
+                member.getName() + delimiter +
                 member.getId() + delimiter +
                 member.getBirthdate().format(dateFormat) + delimiter +
                 member.getPassword() + delimiter +
@@ -37,7 +40,7 @@ public class CsvSaver {
 
         try (BufferedWriter writer = Files.newBufferedWriter(file)) {
             //header så vi kan se hvilken data der er hvad:
-            writer.write("name, id, birthdate, password, isActive, missingPayments, type, coachId");
+            writer.write("type, name, id, birthdate, password, isActive, missingPayments, type, coachId");
             writer.newLine();
 
             for (Member member : csvMemberList) {
@@ -177,4 +180,22 @@ public class CsvSaver {
         }
     }
 
+    public String toCsvMonth(Month month) {
+        return month.toString();
+    }
+
+
+    //gemmer sidste måned regningen blev afsendt
+    public void saveLastMonth(Month month) throws IOException {
+        Path file = folder.resolve("lastMonth.csv");   // csvFiles/leaderboards.csv
+        Files.createDirectories(folder);
+
+        try (BufferedWriter writer = Files.newBufferedWriter(file)) {
+            writer.write("gemmer sidste måned regningen blev afsendt");
+            writer.newLine();
+
+            writer.write(toCsvMonth(month));
+            writer.newLine();
+        }
+    }
 }

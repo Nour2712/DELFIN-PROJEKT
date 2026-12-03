@@ -43,7 +43,7 @@ class LeaderboardTest {
         boolean added = leaderboard.addSwimResult(fasterResult);
 
         //Assert
-        assertFalse(added);
+        assertTrue(added);
         assertEquals(1, leaderboard.getLeaderboard().size());
         assertEquals(fasterResult, leaderboard.getLeaderboard().get(0));
     }
