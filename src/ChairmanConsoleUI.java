@@ -37,7 +37,7 @@ public class ChairmanConsoleUI implements Menu {
     public Member registerMember(){
         String name = IO.readln("Indtast medlemmets navn: ");
         int newMemberId = nextMemberId();
-        LocalDate birthdate = readDate("Indtast medlemmets fødselsdato: ");
+        LocalDate birthdate = InputReader.readDate("Indtast medlemmets fødselsdato: ");
         String password = IO.readln("Indtast medlemmets kodeord: ");
 
         Member member;
@@ -52,7 +52,7 @@ public class ChairmanConsoleUI implements Menu {
             }
             boolean addingDisciplines = true;
             while (addingDisciplines) {
-                int option = readInt("Hvilke discipliner vil du tilføje. \n" +
+                int option = InputReader.readInt("Hvilke discipliner vil du tilføje. \n" +
                         "'1' er den første valgmulighed. \n" +
                         "'0' for at færdiggøre \n" +
                         availableDisciplines + "\n");
@@ -91,25 +91,5 @@ public class ChairmanConsoleUI implements Menu {
             }
         }
         return max + 1;
-    }
-
-    private int readInt(String prompt) {
-        while (true) {
-            try {
-                return Integer.parseInt(IO.readln(prompt).trim());
-            } catch (NumberFormatException e) {
-                IO.println("Indtast venligst et helt tal");
-            }
-        }
-    }
-
-    private LocalDate readDate(String prompt) {
-        while (true) {
-            try {
-                return LocalDate.parse(IO.readln(prompt).trim());
-            } catch (DateTimeParseException e) {
-                IO.println("Forkert datoformat. Brug ÅÅÅÅ-MM-DD");
-            }
-        }
     }
 }

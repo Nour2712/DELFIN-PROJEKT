@@ -195,14 +195,9 @@ public class CoachConsoleUI implements Menu {
     }
 
     private void addSwimResultTraining() {
-        String memberIdStr = IO.readln("Indtast member ID");
-        int memberID = Integer.parseInt(memberIdStr);
-
-        String swimTimeStr = IO.readln("Indtast elevens resultat i 'mm:ss.ms' format");
-        SwimTime swimTime = SwimTime.parse(swimTimeStr);
-
-        String disciplineStr = IO.readln("Hvilken disciplin?");
-        Discipline discipline = Discipline.parse(disciplineStr);
+        int memberID = InputReader.readInt("Indtast member ID");
+        SwimTime swimTime = InputReader.readSwimTime("Indtast elevens resultat i 'mm:ss.ms' format");
+        Discipline discipline = InputReader.readDiscipline();
 
         Member member = null;
         for (Member m : delfinen.getMemberList()) {
@@ -237,8 +232,7 @@ public class CoachConsoleUI implements Menu {
     }
 
     private void addStudent() {
-        String memberIDStr = IO.readln("Indtast member ID: ");
-        int memberID = Integer.parseInt(memberIDStr);
+        int memberID = InputReader.readInt("Indtast member ID: ");
         for (Member member : delfinen.getMemberList()) {
             if (member.getId() == memberID) {
                 if (member instanceof CompetitiveMember) {
@@ -249,8 +243,7 @@ public class CoachConsoleUI implements Menu {
     }
 
     private void removeStudent() {
-        String memberIDStr = IO.readln("Indtast member ID: ");
-        int memberID = Integer.parseInt(memberIDStr);
+        int memberID = InputReader.readInt("Indtast member ID: ");
         for (Member member : coach.getStudents()) {
             if (member.getId() == memberID) {
                 if (coach.removeStudent((CompetitiveMember) member)) {
@@ -296,11 +289,9 @@ public class CoachConsoleUI implements Menu {
     }
 
     private void addSwimResultCompetition(String competitionName) {
-        String memberIDStr = IO.readln("Indtast member ID: ");
-        int memberID = Integer.parseInt(memberIDStr);
+        int memberID = InputReader.readInt("Indtast member ID: ");
 
-        String swimTimeStr = IO.readln("Indtast elevens resultat i sekunder");
-        SwimTime swimTime = SwimTime.parse(swimTimeStr);
+        SwimTime swimTime = InputReader.readSwimTime("Indtast elevens resultat i sekunder");
 
         if (delfinen.addSwimResultCompetition(competitionName, memberID, swimTime)) {
             IO.println("Tiden er registreret");
@@ -311,28 +302,10 @@ public class CoachConsoleUI implements Menu {
 
     private void createCompetition() {
         String competitionName = IO.readln("Hvad skal konkurencen hedde: ");
+        Discipline discipline = InputReader.readDiscipline();
+        AgeGroup ageGroup = InputReader.readAgeGroup();
+        LocalDate localDate = InputReader.readDate("Hvilken dato finder konkurrencen sted? \n");
 
-        boolean invalidInput = true;
-        Discipline discipline = null;
-        AgeGroup ageGroup = null;
-        LocalDate localDate = null;
-
-        while (invalidInput) {
-            String disciplineStr = IO.readln("Hvilken disciplin: ");
-            String ageGroupStr = IO.readln("Hvilken aldersgruppe: ");
-            String localDateStr = IO.readln("Hvilken dato finder konkurrencen sted? \n" +
-                    "Skriv i dette format 'XXXX-XX-XX' (årstal, måned, dag): ");
-            try {
-                discipline = Discipline.parse(disciplineStr);
-                ageGroup = AgeGroup.parse(ageGroupStr);
-                localDate = LocalDate.parse(localDateStr);
-                invalidInput = false;
-            } catch (IllegalArgumentException iae) {
-                IO.println("Disciplinen eller aldersgruppen findes ikke. Prøv igen \n");
-            } catch (DateTimeParseException dtpe) {
-                IO.println("Forkert datoformat. Prøv igen");
-            }
-        }
 
         ArrayList<CompetitiveMember> competitors = new ArrayList<>();
         for (CompetitiveMember cm : coach.getStudents()) {
@@ -362,4 +335,5 @@ public class CoachConsoleUI implements Menu {
     private void personalInfo() {
 
     }
+
 }

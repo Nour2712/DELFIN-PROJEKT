@@ -219,7 +219,7 @@ public class ConsoleUI {
     }
 
     // --------------------------------------------------
-    // Hjælpemetoder til input
+    // Hjælpemetoder til parsing
     // --------------------------------------------------
 
     private int readInt(String prompt) {
