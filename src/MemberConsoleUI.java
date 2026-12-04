@@ -166,9 +166,9 @@ public class MemberConsoleUI implements Menu {
                         }
 
                         while (addingDisciplines) {
-                            int disciplinOption = InputReader.readInt("Hvilke discipliner vil du tilføje. \n" +
-                                    "'1' er den første valgmulighed. \n" +
-                                    "0: Gå tilbage \n" +
+                            int disciplinOption = InputReader.readInt("Hvilke discipliner vil du tilføje? \n" +
+                                    "Tast '1', '2', '3' eller '4' for at tilføje discipliner fra listen.\n" +
+                                    "'0' for at afslutte. \n" +
                                     availableDisciplines + "\n");
                             if (disciplinOption == 0) {
                                 addingDisciplines = false;
