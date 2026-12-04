@@ -51,12 +51,9 @@ public class ChairmanConsoleUI implements Menu {
             }
             boolean addingDisciplines = true;
             while (addingDisciplines) {
-                int option = InputReader.readInt("Hvilke discipliner vil du tilføje. \n" +
-                        "'1' for butterfly\n" +
-                        "'2' for crawl\n" +
-                        "'3' for ryg-crawl\n" +
-                        "'4' for brystsvømning\n" +
-                        "'0' for at færdiggøre \n" +
+                int option = InputReader.readInt("Hvilke discipliner vil du tilføje? \n" +
+                        "Tast '1', '2', '3' eller '4' for at tilføje discipliner fra listen.\n" +
+                        "'0' for at afslutte. \n" +
                         availableDisciplines + "\n");
                 if (option == 0) {
                     addingDisciplines = false;
@@ -70,10 +67,19 @@ public class ChairmanConsoleUI implements Menu {
             }
 
             CompetitiveMember cm = new CompetitiveMember(name, newMemberId, password, birthdate, true, 0, disciplineList);
+            String printStatus;
+            if (cm.getIsActive()) {
+                printStatus = "Aktiv";
+            }else {
+                printStatus = "Passiv";
+            }
+
             member = cm;
-            return member;
+            IO.println("Navn: " + member.getName() + "\nId: " + newMemberId + "\nKodeord: " + password + "\nfødselsdato: " + birthdate + "\nAktivt/passivt medlem: " + printStatus + "\ndiscipliner: " + disciplineList + "\n");
         } else {
             member = new ExcerciseMember(name, newMemberId, password, birthdate, true);
+            IO.println("Navn: " + member.getName() + "\nId: " + newMemberId + "\nKodeord: " + password + "\nfødselsdato: " + birthdate + "\nAktivt/passivt medlem: " + "\n");
+
         }
 
         delfinen.getMemberList().add(member);
