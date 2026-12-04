@@ -4,8 +4,6 @@ import java.util.ArrayList;
 
 public class ChairmanConsoleUI implements Menu {
     Delfinen delfinen;
-    ArrayList<Member> memberList = new ArrayList<>();
-
 
     public ChairmanConsoleUI(Delfinen delfinen) {
         this.delfinen = delfinen;
@@ -13,7 +11,7 @@ public class ChairmanConsoleUI implements Menu {
 
     public void run() {
         boolean running = true;
-        IO.println("Velkommen chairman");
+        IO.println("Velkommen Formand");
 
         while (running) {
             IO.println("");
@@ -53,9 +51,9 @@ public class ChairmanConsoleUI implements Menu {
             }
             boolean addingDisciplines = true;
             while (addingDisciplines) {
-                int option = InputReader.readInt("Hvilke discipliner vil du tilføje. \n" +
-                        "'1' er den første valgmulighed. \n" +
-                        "'0' for at færdiggøre \n" +
+                int option = InputReader.readInt("Hvilke discipliner vil du tilføje? \n" +
+                        "Tast '1', '2', '3' eller '4' for at tilføje discipliner fra listen.\n" +
+                        "'0' for at afslutte. \n" +
                         availableDisciplines + "\n");
                 if (option == 0) {
                     addingDisciplines = false;
@@ -69,17 +67,27 @@ public class ChairmanConsoleUI implements Menu {
             }
 
             CompetitiveMember cm = new CompetitiveMember(name, newMemberId, password, birthdate, true, 0, disciplineList);
+            String printStatus;
+            if (cm.getIsActive()) {
+                printStatus = "Aktiv";
+            }else {
+                printStatus = "Passiv";
+            }
+
             member = cm;
+            IO.println("Navn: " + member.getName() + "\nId: " + newMemberId + "\nKodeord: " + password + "\nfødselsdato: " + birthdate + "\nAktivt/passivt medlem: " + printStatus + "\ndiscipliner: " + disciplineList + "\n");
         } else {
             member = new ExcerciseMember(name, newMemberId, password, birthdate, true);
+            IO.println("Navn: " + member.getName() + "\nId: " + newMemberId + "\nKodeord: " + password + "\nfødselsdato: " + birthdate + "\nAktivt/passivt medlem: " + "\n");
+
         }
 
-        memberList.add(member);
+        delfinen.getMemberList().add(member);
         return member;
     }
 
     public void showMembers() {
-        for (Member member : memberList) {
+        for (Member member : delfinen.getMemberList()) {
             IO.println(member);
         }
     }
