@@ -277,31 +277,27 @@ public class CsvLoader {
 
     public Month loadMonth() throws IOException  {
         Path file = folder.resolve("lastMonth.csv");
-        List<Month> months = new ArrayList<>();
+
+        if (!Files.exists(file)) {
+            IO.println("Kunne ikke finde 'lastMonth.csv'. Viser denne måned");
+            return LocalDate.now().getMonth();
+        }
 
         try (BufferedReader reader = Files.newBufferedReader(file)) {
             String line;
+            boolean firstLine = true;
 
-            if (!Files.exists(file)) {
-                IO.println("Kunne ikke finde 'lastMonth.csv'. Viser denne måned");
-                return LocalDate.now().getMonth();
-            }
-                boolean firstLine = true;
-
-                while ((line = reader.readLine()) != null) {
-                    if (firstLine) {
-                        firstLine = false;
-                        continue;
-                    }
-                    if (line.isBlank()) continue;
-
-                    Month month = fromCsvMonth(line);
-                    if (month != null) {
-                        return month;
-                    }
+            while ((line = reader.readLine()) != null) {
+                if (firstLine) {
+                    firstLine = false;
+                    continue;
                 }
+                if (line.isBlank()) continue;
+
+                return Month.valueOf(line.trim());
             }
-        return months.getFirst();
+        }
+        return LocalDate.now().getMonth();
     }
 
 }

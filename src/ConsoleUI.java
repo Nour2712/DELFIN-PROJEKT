@@ -11,7 +11,6 @@ public class ConsoleUI {
     }
 
     public void run(){
-        IO.println("Hvem vil du logge ind som?");
         boolean running = true;
         while (running) {
 

@@ -196,7 +196,7 @@ public class CoachConsoleUI implements Menu {
 
     private void addSwimResultTraining() {
         int memberID = InputReader.readInt("Indtast member ID");
-        SwimTime swimTime = InputReader.readSwimTime("Indtast elevens resultat i 'mm:ss.ms' format");
+        SwimTime swimTime = InputReader.readSwimTime("Indtast elevens resultat i 'mm.ss.ms' format");
         Discipline discipline = InputReader.readDiscipline();
 
         Member member = null;
@@ -233,24 +233,41 @@ public class CoachConsoleUI implements Menu {
 
     private void addStudent() {
         int memberID = InputReader.readInt("Indtast member ID: ");
-        for (Member member : delfinen.getMemberList()) {
-            if (member.getId() == memberID) {
+        Member member = null;
+        for (Member m : delfinen.getMemberList()) {
+            if (m.getId() == memberID) {
+                member = m;
                 if (member instanceof CompetitiveMember) {
-                    coach.addStudent((CompetitiveMember) member);
-                } else IO.println("Medlemmet er ikke en konkurencesvømmer");
+                    if (coach.addStudent((CompetitiveMember) member)) {
+                        IO.println("Eleven er tilføjet \n");
+                        break;
+                    } else {
+                        IO.println("Medlemmet er allerede din elev \n");
+                    }
+                } else IO.println("Medlemmet er ikke en konkurencesvømmer \n");
             }
+        }
+        if (member == null) {
+            IO.println("Der findes ikke et medlem med dette ID \n");
         }
     }
 
     private void removeStudent() {
         int memberID = InputReader.readInt("Indtast member ID: ");
-        for (Member member : coach.getStudents()) {
-            if (member.getId() == memberID) {
+        Member member = null;
+        for (Member m : coach.getStudents()) {
+            if (m.getId() == memberID) {
+                member = m;
                 if (coach.removeStudent((CompetitiveMember) member)) {
-                    IO.println("Elev fjernet");
+                    IO.println("Eleven er fjernet \n");
                     break;
+                } else {
+                    IO.println("Der skete en fejl. Eleven er ikke fjernet \n");
                 }
             }
+        }
+        if (member == null) {
+            IO.println("Der findes ikke et medlem med dette ID \n");
         }
     }
 
