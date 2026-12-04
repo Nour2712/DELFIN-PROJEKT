@@ -37,35 +37,35 @@ Path folder = Path.of("csvFiles");
 
 
     //eksempel data
-/*
-    Coach coachEksempel = new Coach("Coach Daniels", 1, "password");
-    delfinen.getCoachList().add(coachEksempel);
-    ExcerciseMember amalie = new ExcerciseMember("Amalie", 420, "password", LocalDate.of(2000, 3, 16), true);
-    ExcerciseMember zakarias = new ExcerciseMember("Zakarias", 911, "password", LocalDate.of(2010, 4, 5), true);
-    ArrayList<Discipline> disciplines = new ArrayList<>();
-    disciplines.add(Discipline.CRAWL);
-    disciplines.add(Discipline.BACK_CRAWL);
-    disciplines.add(Discipline.BUTTERFLY);
-    disciplines.add(Discipline.BREASTSTROKE);
-    CompetitiveMember nicolaj = new CompetitiveMember("Nicolaj", 69, "password", LocalDate.of(2008, 1, 1), true, 1, disciplines);
-    CompetitiveMember nour = new CompetitiveMember("Nour", 67, "password", LocalDate.of(1872, 12, 27), true, 1, disciplines);
+    if (delfinen.getMemberList().isEmpty()) {
+        Coach coachEksempel = new Coach("Coach Daniels", 1, "password");
+        delfinen.getCoachList().add(coachEksempel);
+        ExcerciseMember amalie = new ExcerciseMember("Amalie", 420, "password", LocalDate.of(2000, 3, 16), true);
+        ExcerciseMember zakarias = new ExcerciseMember("Zakarias", 911, "password", LocalDate.of(2010, 4, 5), true);
+        ArrayList<Discipline> disciplines = new ArrayList<>();
+        disciplines.add(Discipline.CRAWL);
+        disciplines.add(Discipline.BACK_CRAWL);
+        disciplines.add(Discipline.BUTTERFLY);
+        disciplines.add(Discipline.BREASTSTROKE);
+        CompetitiveMember nicolaj = new CompetitiveMember("Nicolaj", 69, "password", LocalDate.of(2008, 1, 1), true, 1, disciplines);
+        CompetitiveMember nour = new CompetitiveMember("Nour", 67, "password", LocalDate.of(1872, 12, 27), true, 1, disciplines);
 
-    delfinen.addMember(amalie);
-    delfinen.addMember(zakarias);
-    delfinen.addMember(nicolaj);
-    delfinen.addMember(nour);
+        delfinen.addMember(amalie);
+        delfinen.addMember(zakarias);
+        delfinen.addMember(nicolaj);
+        delfinen.addMember(nour);
 
-    coachEksempel.addStudent(nicolaj);
-    coachEksempel.addStudent(nour);
+        coachEksempel.addStudent(nicolaj);
+        coachEksempel.addStudent(nour);
 
-    SwimTime swimTime1 = new SwimTime(2, 33, 22);
-    SwimResult swim1 = new SwimResult(420, swimTime1, LocalDate.now());
-    SwimTime swimTime2 = new SwimTime(1, 42, 42);
-    SwimResult swim2 = new SwimResult(67, swimTime2, LocalDate.now());
+        SwimTime swimTime1 = new SwimTime(2, 33, 22);
+        SwimResult swim1 = new SwimResult(420, swimTime1, LocalDate.now());
+        SwimTime swimTime2 = new SwimTime(1, 42, 42);
+        SwimResult swim2 = new SwimResult(67, swimTime2, LocalDate.now());
 
-    delfinen.addSwimResultTraining(nour.getAgeGroup(), Discipline.CRAWL, swim2);
-    delfinen.addSwimResultTraining(amalie.getAgeGroup(), Discipline.CRAWL, swim1);
- */
+        delfinen.addSwimResultTraining(nour.getAgeGroup(), Discipline.CRAWL, swim2);
+        delfinen.addSwimResultTraining(amalie.getAgeGroup(), Discipline.CRAWL, swim1);
+    }
 
     consoleUI.run();
 
