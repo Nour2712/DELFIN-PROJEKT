@@ -54,4 +54,13 @@ public class Leaderboard {
     public Discipline getDiscipline() {
         return discipline;
     }
+
+    public SwimResult findSwimResult(int memberID) {
+        for (SwimResult sr : leaderboard) {
+            if (sr.memberID() == memberID) {
+                return sr;
+            }
+        }
+        return null;
+    }
 }

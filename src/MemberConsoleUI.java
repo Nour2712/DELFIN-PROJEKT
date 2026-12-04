@@ -56,23 +56,58 @@ public class MemberConsoleUI implements Menu {
         }
     }
 
+    private String swimResultMenu() {
+        return "1: Vis bedste tid i hver disciplin \n" +
+                "2: Vis resultater fra alle konkurencer \n" +
+                "0: Gå tilbage \n";
+    }
+
     // Viser medlemmets resultater fra alle konkurrencer
     private void stats() {
-        boolean foundResult = false; //Så altså hvis der bliver fundet mindst et resultat så bliver den true
-
-        for (Competition competition : delfinen.getCompetitionList()) {
-            for (SwimResult result : competition.getPlacementList()) {
-                if (result.memberID() == member.getId()) {
-                    IO.println(competition.getCompetitionName() + ": " + result);
-                    foundResult = true;
+        boolean showSwimResultMenu = true;
+        while (showSwimResultMenu) {
+            String option = IO.readln(swimResultMenu());
+            switch (option) {
+                case "1" -> {
+                    AgeGroup ageGroup = member.getAgeGroup();
+                    for (Discipline discipline : Discipline.values()) {
+                        Leaderboard leaderboard = delfinen.findLeaderboard(ageGroup, discipline);
+                        SwimResult swimResult = leaderboard.findSwimResult(member.getId());
+                        if (swimResult != null) {
+                            IO.println(discipline + ", tid: " + swimResult.time() + ", dato: " + swimResult.date());
+                        } else {
+                            IO.println(discipline + ", ingen registreret tid");
+                        }
+                    }
+                    IO.println();
                 }
+
+                case "2" -> {
+                    boolean foundResult = false; //Så altså hvis der bliver fundet mindst et resultat så bliver den true
+
+                    for (Competition competition : delfinen.getCompetitionList()) {
+                        for (SwimResult result : competition.getPlacementList()) {
+                            if (result.memberID() == member.getId()) {
+                                IO.println(competition.getCompetitionName() + ": " + result);
+                                foundResult = true;
+                            }
+                        }
+                    }
+
+                    if (!foundResult) {
+                        IO.println("Du har ingen resultater endnu");
+                    }
+
+                    IO.println();
+                }
+
+                case "0" -> {
+                    showSwimResultMenu = false;
+                }
+
+                default -> {}
             }
         }
-
-        if (!foundResult) {
-            IO.println("Du har ingen resultater endnu");
-        }
-
     }
     // Viser medlemmets træner
     private void coach() {
