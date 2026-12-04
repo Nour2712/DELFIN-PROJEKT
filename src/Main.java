@@ -65,7 +65,7 @@ Path folder = Path.of("csvFiles");
 
     delfinen.addSwimResultTraining(nour.getAgeGroup(), Discipline.CRAWL, swim2);
     delfinen.addSwimResultTraining(amalie.getAgeGroup(), Discipline.CRAWL, swim1);
- */
+*/
 
     consoleUI.run();
 

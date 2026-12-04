@@ -46,8 +46,13 @@ public class MemberConsoleUI implements Menu {
 
     // Viser alle konkurrencer
     private void competitions() {
-        for (Competition competition : delfinen.getCompetitionList()) {
-            IO.println(competition);
+        ArrayList<Competition> competitions = delfinen.getCompetitionList();
+        if (competitions.isEmpty()) {
+            IO.println("Der er ikke oprettet nogle konkurencer \n");
+        } else {
+            for (Competition competition : competitions) {
+                IO.println(competition);
+            }
         }
     }
 
@@ -97,9 +102,17 @@ public class MemberConsoleUI implements Menu {
     // Viser medlemmets personlige oplysninger
     private void personalInfo() {
         IO.println(member); // (bruger toStrin fra Member)
+
+        if (member instanceof CompetitiveMember) {
+            IO.println("Medlemstype: Konkurencesvømmer \n");
+        } else {
+            IO.println("Medlemstype: Motionist \n");
+        }
+
         if (member instanceof CompetitiveMember) {
             boolean showDisciplineMenu = true;
             while (showDisciplineMenu) {
+                IO.println("Registrede discipliner du kan deltage i: \n");
                 CompetitiveMember cm = (CompetitiveMember) member;
                 for (Discipline discipline : cm.getDisciplineList()) {
                     IO.println(discipline + ", ");
