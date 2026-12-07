@@ -1,6 +1,6 @@
 import java.util.ArrayList;
 
-public class CashierConsoleUI implements Menu{
+public class CashierConsoleUI implements Runable {
 
     Delfinen delfinen;
 

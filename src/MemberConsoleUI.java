@@ -1,6 +1,6 @@
 import java.util.ArrayList;
 
-public class MemberConsoleUI implements Menu {
+public class MemberConsoleUI implements Runable {
 
     private Delfinen delfinen;
     private Member member;

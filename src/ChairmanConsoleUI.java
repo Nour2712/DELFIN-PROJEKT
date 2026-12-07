@@ -1,8 +1,7 @@
 import java.time.LocalDate;
-import java.time.format.DateTimeParseException;
 import java.util.ArrayList;
 
-public class ChairmanConsoleUI implements Menu {
+public class ChairmanConsoleUI implements Runable {
     Delfinen delfinen;
 
     public ChairmanConsoleUI(Delfinen delfinen) {

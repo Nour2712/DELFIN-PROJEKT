@@ -1,10 +1,7 @@
-import java.time.DateTimeException;
-import java.time.Duration;
 import java.time.LocalDate;
-import java.time.format.DateTimeParseException;
 import java.util.ArrayList;
 
-public class CoachConsoleUI implements Menu {
+public class CoachConsoleUI implements Runable {
 
     private Delfinen delfinen;
     private Coach coach;
