@@ -17,7 +17,7 @@ public class ConsoleUI {
             IO.println("Hvem vil du logge ind som");
             String option = IO.readln(loginMenu());
 
-            Menu userConsoleUI = null;
+            Runable userConsoleUI = null;
 
             switch (option) {
                 case "1" -> userConsoleUI = memberLogin();
@@ -53,7 +53,7 @@ public class ConsoleUI {
     // Member login
     // --------------------------------------------------
 
-    private Menu memberLogin() {
+    private Runable memberLogin() {
         boolean running = true;
         while (running) {
             String option = IO.readln(accountMenu());
@@ -155,7 +155,7 @@ public class ConsoleUI {
     // Coach login
     // --------------------------------------------------
 
-    private Menu coachLogin() {
+    private Runable coachLogin() {
         boolean running = true;
         while (running) {
             String option = IO.readln(accountMenu());
