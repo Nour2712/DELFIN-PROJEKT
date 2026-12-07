@@ -8,4 +8,5 @@ svømmeresultater.
 Sådan starter du programmet: klon projektet ned på din computer og kør Main.java.
 Når man kører programmet, kan man logge ind som enten Member, Coach, Cashier eller Chairman. Hver med sine muligheder.
 
-Design klassediagram ligger i docs mappen.
+Design klassediagram vedhæftet og lavet i to dele 
+
